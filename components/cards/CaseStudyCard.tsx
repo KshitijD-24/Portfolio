@@ -1,0 +1,124 @@
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { ArrowUpRight, ExternalLink, X } from "lucide-react";
+import type { Project } from "@/types";
+import { ProjectGallery } from "./ProjectGallery";
+
+/**
+ * Card + detailed presentation in a native <dialog> (focus trapping, Esc to close,
+ * and the full case study stays in the server HTML for search engines).
+ */
+export function CaseStudyCard({ project, index, mockup }: { project: Project; index: number; mockup: ReactNode }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = `${project.id}-title`;
+
+  return (
+    <article className="group relative h-full" data-reveal>
+      <button
+        type="button"
+        onClick={() => dialogRef.current?.showModal()}
+        className="hud flex h-full w-full flex-col overflow-hidden text-left transition duration-500 ease-orbit [transform-style:preserve-3d] hover:-translate-y-1.5 hover:border-orange/40 hover:shadow-[0_30px_80px_-20px_rgba(252,163,17,0.25)]"
+        aria-haspopup="dialog"
+        aria-label={`Open case study: ${project.name}`}
+      >
+        <div className="p-3 pb-0 transition duration-700 ease-orbit group-hover:scale-[1.02]">{mockup}</div>
+        <div className="flex flex-1 flex-col p-6">
+          <div className="flex items-center justify-between">
+            <p className="eyebrow">{String(index + 1).padStart(2, "0")} · {project.category}</p>
+            <ArrowUpRight className="size-5 text-mist/60 transition group-hover:rotate-45 group-hover:text-orange" aria-hidden />
+          </div>
+          <h3 className="mt-3 font-display text-2xl text-white [text-wrap:balance]">{project.name}</h3>
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-mist/70">{project.overview}</p>
+          <ul className="mt-auto flex flex-wrap gap-1.5 pt-5" aria-label="Technologies">
+            {project.technologies.slice(0, 4).map((t) => (
+              <li key={t} className="sf-chip px-2.5 py-1 text-[0.7rem] text-mist/75">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </button>
+
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
+        className="m-auto max-h-[92svh] w-[min(96vw,1180px)] fixed inset-0 h-fit overflow-y-auto hud hud-solid p-0 text-white backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+      >
+        <div className="relative p-6 sm:p-10">
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            className="sf-chip absolute right-5 top-5 z-10 p-2.5 text-mist/80 hover:text-orange"
+            aria-label="Close case study"
+          >
+            <X className="size-5" />
+          </button>
+          <p className="eyebrow">Case study · {project.category}</p>
+          <h3 id={titleId} className="mt-3 w-full pr-12 font-display [text-wrap:balance] text-3xl font-medium sm:text-4xl">
+            {project.name}
+          </h3>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-mist/75">{project.overview}</p>
+          {project.link && (
+            <a
+              href={project.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sf-btn sf-btn-primary sf-btn-sm mt-6"
+            >
+              {project.link.label}
+              <ExternalLink className="size-4" aria-hidden />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
+
+          <div className="mt-8">
+            {project.screenshots?.length ? <ProjectGallery images={project.screenshots} title={project.name} /> : mockup}
+          </div>
+
+          <dl className="mt-10 grid gap-8 sm:grid-cols-2">
+            <Detail term="My role">{project.role}</Detail>
+            <Detail term="Technologies">
+              <ul className="flex flex-wrap gap-1.5">
+                {project.technologies.map((t) => (
+                  <li key={t} className="rounded-full bg-navy px-3 py-1 text-sm text-mist">{t}</li>
+                ))}
+              </ul>
+            </Detail>
+            <Detail term="The problem">{project.problem}</Detail>
+            <Detail term="The solution">{project.solution}</Detail>
+            <Detail term="Key features">
+              <List items={project.features} />
+            </Detail>
+            <Detail term="Outcomes">
+              <List items={project.outcomes} />
+            </Detail>
+          </dl>
+        </div>
+      </dialog>
+    </article>
+  );
+}
+
+function Detail({ term, children }: { term: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="font-display text-xs tracking-[0.25em] text-orange uppercase">{term}</dt>
+      <dd className="mt-3 leading-relaxed text-mist/80">{children}</dd>
+    </div>
+  );
+}
+
+function List({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-2">
+      {items.map((i) => (
+        <li key={i} className="flex gap-3">
+          <span className="mt-2.5 size-1.5 shrink-0 rotate-45 bg-orange" aria-hidden />
+          {i}
+        </li>
+      ))}
+    </ul>
+  );
+}

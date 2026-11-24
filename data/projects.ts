@@ -1,0 +1,183 @@
+import type { Project } from "@/types";
+
+/**
+ * Case studies — from Kshitij Dorage's resume.
+ * Add real screenshots via `screenshots: [{ src: "/images/corporate-1.webp", alt: "…" }]`
+ * and an external link via `link: { label: "Open in Figma", href: "https://…" }`.
+ * Do not add client names or metrics you can't share.
+ */
+export const projects: Project[] = [
+  {
+    id: "bmt-travel",
+    name: "BMT (Book My Ticket) — Travel Booking Platform",
+    category: "Travel booking · B2B Web",
+    overview:
+      "A B2B travel booking platform that lets travel agents search, quote, book and manage flights, hotels and sightseeing for their clients — with a separate admin side to run the platform.",
+    role: "UI/UX Designer · UnitresTech Solutions",
+    technologies: ["Figma", "B2B Dashboards", "User Flows", "Design System", "Developer Handoff"],
+    problem:
+      "When a client asks for a flight or hotel, agents compare many options across suppliers, build a quotation with their margin, wait for the client to choose and then book — work that usually happens across spreadsheets, PDFs and messages.",
+    solution:
+      "An end-to-end quotation flow inside one dashboard: the agent creates a customer request, compares and pins 4–5 options, adds their markup, sends a quotation PDF to the client and books the option the client picks.",
+    features: [
+      "Quotation flow: customer request → compare & pin 4–5 options → markup → quotation PDF → book the client’s choice",
+      "Flight search for one-way, round-trip and multi-city trips with fare comparison",
+      "4-step flight booking with seat selection, plus cancellation and date-change screens",
+      "Hotel module: search, hotel details, room types and plans, cancellation policies and multi-room combo bookings",
+      "Separate experiences for agents and admins",
+    ],
+    outcomes: [
+      "Reusable component library keeping 250+ screens and components consistent",
+      "Designs delivered through reviews and developer handoff with developers and product managers",
+    ],
+    screenshots: [
+      { kind: "video", src: "/images/projects/bmt/flow.mp4", poster: "/images/projects/bmt/flow-poster.jpg", thumb: "/images/projects/bmt/thumbs/flow.webp", alt: "BMT — flight & hotel booking flow, start to end" },
+      { kind: "screen", src: "/images/projects/bmt/flight-results.webp", thumb: "/images/projects/bmt/thumbs/flight-results.webp", alt: "BMT — flight results, pin fares to quote" },
+      { kind: "screen", src: "/images/projects/bmt/flight-quotation.webp", thumb: "/images/projects/bmt/thumbs/flight-quotation.webp", alt: "BMT — flight quotation PDF with options" },
+      { kind: "screen", src: "/images/projects/bmt/hotel-results.webp", thumb: "/images/projects/bmt/thumbs/hotel-results.webp", alt: "BMT — hotel results across suppliers" },
+      { kind: "screen", src: "/images/projects/bmt/hotel-details.webp", thumb: "/images/projects/bmt/thumbs/hotel-details.webp", alt: "BMT — hotel details, rooms & plans" },
+    ],
+    mockup: "dashboard",
+  },
+  {
+    id: "corporate-banking",
+    name: "Corporate Banking & Admin Panel",
+    category: "Enterprise B2B · Web",
+    overview:
+      "Two connected products: an Admin Panel where bank staff onboard corporate companies and create their accounts, and the Corporate Banking dashboard those companies then use to manage multiple accounts, bulk payments and approvals in one place.",
+    role: "UI/UX Designer · IDSSPL Technologies",
+    technologies: ["Figma", "Dashboard Design", "Design System", "Prototyping"],
+    problem:
+      "Before a company can bank online, the bank has to onboard it, open its accounts and set up its users. After that, company accountants and finance teams juggle many accounts, bulk payments and multi-person approvals — dense financial information that must stay readable, with every transaction authorised securely.",
+    solution:
+      "An Admin Panel that walks bank staff through onboarding a company, creating its accounts and users and assigning roles — connected to a Corporate Banking dashboard with role-based flows (maker, checker and approver) and data-heavy screens organised with clear filters, tables and visual hierarchy.",
+    features: [
+      "Admin Panel: onboard corporate companies, create their accounts and users, assign roles",
+      "Corporate dashboard: multi-account management in one place",
+      "Bulk payments",
+      "Maker → checker → approver authorisation flows",
+      "Account summaries, transaction history and reports with clear filters and tables",
+    ],
+    outcomes: [
+      "One connected journey from bank-side onboarding to day-to-day corporate banking",
+      "Secure, role-based transaction authorisation for corporate teams",
+    ],
+    screenshots: [
+      { src: "/images/projects/corporate-banking.svg", alt: "Corporate Banking & Admin — overview" },
+      { src: "/images/projects/corporate-banking-screens.svg", alt: "Corporate Banking & Admin — key screens" },
+      { src: "/images/projects/corporate-banking-detail.svg", alt: "Corporate Banking & Admin — interface detail" },
+      { src: "/images/projects/corporate-banking-flow.svg", alt: "Corporate Banking & Admin — user flow" },
+      { src: "/images/projects/corporate-banking-kit.svg", alt: "Corporate Banking & Admin — design system" },
+    ],
+    mockup: "dashboard",
+  },
+  {
+    id: "firstclub",
+    name: "FirstClub — Quick Commerce App Redesign",
+    category: "E-commerce · Personal project (design & development)",
+    overview:
+      "A redesign of the FirstClub grocery and café delivery app with a cleaner UI and simpler navigation across Home, Categories, Café, Discover and Orders — built as a working, installable web app.",
+    role: "Designer & developer · Personal project",
+    technologies: ["Figma", "HTML", "CSS", "JavaScript", "PWA"],
+    problem:
+      "Quick-commerce shoppers want to find products in seconds, but crowded screens and deep navigation slow discovery and checkout.",
+    solution:
+      "A cleaner navigation model, focused shopping journeys and a new discovery section — then a working PWA that proves the design in the browser.",
+    features: [
+      "Search (including voice search), filters and sorting",
+      "Product details, cart and ordering, plus saved items and notifications",
+      "“Watch & Discover”: shoppable videos, trending products, brand campaigns and curated collections",
+      "Installable PWA with offline support, built in HTML, CSS and JavaScript",
+    ],
+    outcomes: ["Redesign shipped as a working, installable web app with offline support"],
+    screenshots: [
+      { src: "/images/projects/firstclub.svg", alt: "FirstClub — overview" },
+      { src: "/images/projects/firstclub-screens.svg", alt: "FirstClub — key screens" },
+      { src: "/images/projects/firstclub-detail.svg", alt: "FirstClub — interface detail" },
+      { src: "/images/projects/firstclub-flow.svg", alt: "FirstClub — user flow" },
+      { src: "/images/projects/firstclub-kit.svg", alt: "FirstClub — design system" },
+    ],
+    mockup: "mobile-app",
+  },
+  {
+    id: "internet-banking",
+    name: "Internet Banking — Web Dashboard",
+    category: "Retail banking · Web",
+    overview: "A retail internet banking dashboard for account overview, fund transfers, bill payments and statements.",
+    role: "UI/UX Designer · IDSSPL Technologies",
+    technologies: ["Figma", "User Flows", "Wireframing", "Prototyping"],
+    problem: "Retail customers want to move money and pay bills quickly — but every step also has to feel safe.",
+    solution:
+      "Simplified transfer and beneficiary flows with fewer, clearer steps, plus security-focused screens — login, OTP verification and confirmation states — designed to build trust.",
+    features: ["Account overview", "Fund transfers & beneficiaries", "Bill payments", "Statements", "Login, OTP verification and confirmation states"],
+    outcomes: ["Reduced steps in transfer and beneficiary flows", "Made each transaction step clearer"],
+    screenshots: [
+      { src: "/images/projects/internet-banking.svg", alt: "Internet Banking — overview" },
+      { src: "/images/projects/internet-banking-screens.svg", alt: "Internet Banking — key screens" },
+      { src: "/images/projects/internet-banking-detail.svg", alt: "Internet Banking — interface detail" },
+      { src: "/images/projects/internet-banking-flow.svg", alt: "Internet Banking — user flow" },
+      { src: "/images/projects/internet-banking-kit.svg", alt: "Internet Banking — design system" },
+    ],
+    mockup: "web-app",
+  },
+  {
+    id: "mobile-banking",
+    name: "Mobile Banking — Mobile App",
+    category: "Retail banking · iOS & Android",
+    overview: "A mobile banking app covering onboarding, account balance, transfers, UPI / payments and transaction history.",
+    role: "UI/UX Designer · IDSSPL Technologies",
+    technologies: ["Figma", "Mobile-First Design", "Interactive Prototyping", "Micro-interactions"],
+    problem: "Everyday banking on a phone has to work one-handed, at a glance, for every kind of user.",
+    solution: "Mobile-first layouts with thumb-friendly navigation, clear CTAs and consistent components, validated with interactive prototypes.",
+    features: ["Onboarding", "Account balance", "Transfers & UPI payments", "Transaction history", "Interactive prototypes with micro-interactions"],
+    outcomes: ["Thumb-friendly navigation and clear CTAs across the app", "Interactive prototypes ready for testing and developer handoff"],
+    screenshots: [
+      { src: "/images/projects/mobile-banking.svg", alt: "Mobile Banking — overview" },
+      { src: "/images/projects/mobile-banking-screens.svg", alt: "Mobile Banking — key screens" },
+      { src: "/images/projects/mobile-banking-detail.svg", alt: "Mobile Banking — interface detail" },
+      { src: "/images/projects/mobile-banking-flow.svg", alt: "Mobile Banking — user flow" },
+      { src: "/images/projects/mobile-banking-kit.svg", alt: "Mobile Banking — design system" },
+    ],
+    mockup: "mobile-app",
+  },
+  {
+    id: "core-banking",
+    name: "Core Banking Solution (CBS)",
+    category: "Banking back-office · Web",
+    overview: "The core banking solution bank employees use to run daily branch operations — customers, accounts, deposits and loans.",
+    role: "UI/UX Designer · IDSSPL Technologies",
+    technologies: ["Figma", "Data-Heavy Dashboards", "Design System"],
+    problem: "Bank staff work through complex, high-volume operations where accuracy matters more than anything else.",
+    solution: "Complex financial data turned into clear dashboards, tables and visual hierarchies, built from the shared banking component library. [Add the modules you designed.]",
+    features: ["Back-office screens for bank employees", "Data-heavy tables and dashboards", "Shared components across banking products", "[Add a module you designed]"],
+    outcomes: ["[Add a verified outcome or your key contribution]"],
+    screenshots: [
+      { src: "/images/projects/core-banking.svg", alt: "Core Banking Solution — overview" },
+      { src: "/images/projects/core-banking-screens.svg", alt: "Core Banking Solution — key screens" },
+      { src: "/images/projects/core-banking-detail.svg", alt: "Core Banking Solution — interface detail" },
+      { src: "/images/projects/core-banking-flow.svg", alt: "Core Banking Solution — user flow" },
+      { src: "/images/projects/core-banking-kit.svg", alt: "Core Banking Solution — design system" },
+    ],
+    mockup: "data-table",
+  },
+  {
+    id: "pigmy-agents",
+    name: "Pigmy Agents App",
+    category: "Field-agent mobile app",
+    overview: "A mobile app for pigmy (daily deposit) agents who collect small, regular deposits from customers in the field.",
+    role: "UI/UX Designer · IDSSPL Technologies",
+    technologies: ["Figma", "Mobile-First Design", "User Flows"],
+    problem: "Agents collect from many customers each day, on the move — recording collections has to be fast and error-free.",
+    solution: "A focused mobile flow designed around the agent's daily collection routine. [Add the details of your design.]",
+    features: ["Daily customer collection list", "Quick deposit entry", "[Add a feature you designed]"],
+    outcomes: ["[Add a verified outcome or your key contribution]"],
+    screenshots: [
+      { src: "/images/projects/pigmy-agents.svg", alt: "Pigmy Agents — overview" },
+      { src: "/images/projects/pigmy-agents-screens.svg", alt: "Pigmy Agents — key screens" },
+      { src: "/images/projects/pigmy-agents-detail.svg", alt: "Pigmy Agents — interface detail" },
+      { src: "/images/projects/pigmy-agents-flow.svg", alt: "Pigmy Agents — user flow" },
+      { src: "/images/projects/pigmy-agents-kit.svg", alt: "Pigmy Agents — design system" },
+    ],
+    mockup: "list-app",
+  },
+];

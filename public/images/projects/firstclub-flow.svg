@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="User flow for FirstClub Redesign">
+<title>User flow for FirstClub Redesign</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#101C3A"/><stop offset="0.55" stop-color="#0A1226"/><stop offset="1" stop-color="#05080F"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FCA311" stop-opacity="0.35"/><stop offset="1" stop-color="#FCA311" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowBlue" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#3D6BFF" stop-opacity="0.22"/><stop offset="1" stop-color="#3D6BFF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFC861"/><stop offset="0.5" stop-color="#FCA311"/><stop offset="1" stop-color="#D96F00"/>
+  </linearGradient>
+  <linearGradient id="orangeV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FCA311" stop-opacity="0.55"/><stop offset="1" stop-color="#FCA311" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#24365F"/><stop offset="1" stop-color="#14213D"/>
+  </linearGradient>
+  <linearGradient id="navyDeep" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1B2A4C"/><stop offset="1" stop-color="#0E1730"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3A4256"/><stop offset="0.5" stop-color="#232937"/><stop offset="1" stop-color="#161A24"/>
+  </linearGradient>
+  <linearGradient id="metalH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2A303F"/><stop offset="0.5" stop-color="#4A5368"/><stop offset="1" stop-color="#2A303F"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0E1528"/><stop offset="1" stop-color="#0A0F1D"/>
+  </linearGradient>
+  <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.07"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="white" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D8DEEA"/>
+  </linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+    <feDropShadow dx="0" dy="28" stdDeviation="30" flood-color="#000" flood-opacity="0.55"/>
+  </filter>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+    <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/>
+  </filter>
+  <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.3" fill="#8C95AB" fill-opacity="0.16"/>
+  </pattern>
+</defs>
+
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<rect width="1600" height="1000" fill="url(#dots)"/>
+<circle cx="800" cy="500" r="520" fill="url(#glow)"/><circle cx="300" cy="800" r="480" fill="url(#glowBlue)"/><text x="110" y="110" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FCA311" text-anchor="start" letter-spacing="4" opacity="1">USER FLOW</text><text x="110" y="150" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#E8EAF0" text-anchor="start" letter-spacing="0" opacity="1">FirstClub Redesign</text><path d="M458,355.0 L636,355.0" stroke="#FCA311" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M958,355.0 L1136,355.0" stroke="#FCA311" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M1460,355.0 C1560,355.0 1560,745.0 1460,745.0" fill="none" stroke="#FCA311" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M1158,745.0 L936,745.0" stroke="#FCA311" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M658,745.0 L436,745.0" stroke="#FCA311" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><g filter="url(#softShadow)"><rect x="150" y="230" width="300" height="250" rx="18" fill="#131C33" stroke="#2E3D63" stroke-width="1.5" opacity="1" /><rect x="168" y="248" width="264" height="22" rx="6" fill="#1E2A48" opacity="1" /><rect x="168" y="284" width="158.4" height="12" rx="6" fill="#2A3A61" opacity="1" /><rect x="168" y="306" width="224.4" height="12" rx="6" fill="#22304F" opacity="1" /><rect x="168" y="332" width="264" height="80" rx="10" fill="#18233F" opacity="1" /><path d="M180,390 l40,-30 l30,18 l40,-36 l40,20" fill="none" stroke="#3A4C7A" stroke-width="3"/><rect x="168" y="424" width="132.0" height="34" rx="10" fill="#2A3A61" opacity="1" /></g><circle cx="150" cy="230" r="22" fill="url(#orange)"/><text x="150" y="237" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1A0F00" text-anchor="middle" letter-spacing="0" opacity="1">1</text><text x="300.0" y="518" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E8EAF0" text-anchor="middle" letter-spacing="0" opacity="1">Home</text><g filter="url(#softShadow)"><rect x="650" y="230" width="300" height="250" rx="18" fill="#131C33" stroke="#2E3D63" stroke-width="1.5" opacity="1" /><rect x="668" y="248" width="264" height="22" rx="6" fill="#1E2A48" opacity="1" /><rect x="668" y="284" width="158.4" height="12" rx="6" fill="#2A3A61" opacity="1" /><rect x="668" y="306" width="224.4" height="12" rx="6" fill="#22304F" opacity="1" /><rect x="668" y="332" width="264" height="80" rx="10" fill="#18233F" opacity="1" /><path d="M680,390 l40,-30 l30,18 l40,-36 l40,20" fill="none" stroke="#3A4C7A" stroke-width="3"/><rect x="668" y="424" width="132.0" height="34" rx="10" fill="#2A3A61" opacity="1" /></g><circle cx="650" cy="230" r="22" fill="url(#orange)"/><text x="650" y="237" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1A0F00" text-anchor="middle" letter-spacing="0" opacity="1">2</text><text x="800.0" y="518" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E8EAF0" text-anchor="middle" letter-spacing="0" opacity="1">Search &amp; voice</text><g filter="url(#softShadow)"><rect x="1150" y="230" width="300" height="250" rx="18" fill="#131C33" stroke="#2E3D63" stroke-width="1.5" opacity="1" /><rect x="1168" y="248" width="264" height="22" rx="6" fill="#1E2A48" opacity="1" /><rect x="1168" y="284" width="158.4" height="12" rx="6" fill="#2A3A61" opacity="1" /><rect x="1168" y="306" width="224.4" height="12" rx="6" fill="#22304F" opacity="1" /><rect x="1168" y="332" width="264" height="80" rx="10" fill="#18233F" opacity="1" /><path d="M1180,390 l40,-30 l30,18 l40,-36 l40,20" fill="none" stroke="#3A4C7A" stroke-width="3"/><rect x="1168" y="424" width="132.0" height="34" rx="10" fill="url(#orange)" opacity="1" /></g><circle cx="1150" cy="230" r="22" fill="url(#orange)"/><text x="1150" y="237" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1A0F00" text-anchor="middle" letter-spacing="0" opacity="1">3</text><text x="1300.0" y="518" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E8EAF0" text-anchor="middle" letter-spacing="0" opacity="1">Filter &amp; sort</text><g filter="url(#softShadow)"><rect x="1150" y="620" width="300" height="250" rx="18" fill="#131C33" stroke="#2E3D63" stroke-width="1.5" opacity="1" /><rect x="1168" y="638" width="264" height="22" rx="6" fill="#1E2A48" opacity="1" /><rect x="1168" y="674" width="158.4" height="12" rx="6" fill="#2A3A61" opacity="1" /><rect x="1168" y="696" width="224.4" height="12" rx="6" fill="#22304F" opacity="1" /><rect x="1168" y="722" width="264" height="80" rx="10" fill="#18233F" opacity="1" /><path d="M1180,780 l40,-30 l30,18 l40,-36 l40,20" fill="none" stroke="#3A4C7A" stroke-width="3"/><rect x="1168" y="814" width="132.0" height="34" rx="10" fill="#2A3A61" opacity="1" /></g><circle cx="1150" cy="620" r="22" fill="url(#orange)"/><text x="1150" y="627" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1A0F00" text-anchor="middle" letter-spacing="0" opacity="1">4</text><text x="1300.0" y="908" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E8EAF0" text-anchor="middle" letter-spacing="0" opacity="1">Product details</text><g filter="url(#softShadow)"><rect x="650" y="620" width="300" height="250" rx="18" fill="#131C33" stroke="#2E3D63" stroke-width="1.5" opacity="1" /><rect x="668" y="638" width="264" height="22" rx="6" fill="#1E2A48" opacity="1" /><rect x="668" y="674" width="158.4" height="12" rx="6" fill="#2A3A61" opacity="1" /><rect x="668" y="696" width="224.4" height="12" rx="6" fill="#22304F" opacity="1" /><rect x="668" y="722" width="264" height="80" rx="10" fill="#18233F" opacity="1" /><path d="M680,780 l40,-30 l30,18 l40,-36 l40,20" fill="none" stroke="#3A4C7A" stroke-width="3"/><rect x="668" y="814" width="132.0" height="34" rx="10" fill="url(#orange)" opacity="1" /></g><circle cx="650" cy="620" r="22" fill="url(#orange)"/><text x="650" y="627" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1A0F00" text-anchor="middle" letter-spacing="0" opacity="1">5</text><text x="800.0" y="908" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E8EAF0" text-anchor="middle" letter-spacing="0" opacity="1">Cart</text><g filter="url(#softShadow)"><rect x="150" y="620" width="300" height="250" rx="18" fill="#131C33" stroke="#2E3D63" stroke-width="1.5" opacity="1" /><rect x="168" y="638" width="264" height="22" rx="6" fill="#1E2A48" opacity="1" /><rect x="168" y="674" width="158.4" height="12" rx="6" fill="#2A3A61" opacity="1" /><rect x="168" y="696" width="224.4" height="12" rx="6" fill="#22304F" opacity="1" /><rect x="168" y="722" width="264" height="80" rx="10" fill="#18233F" opacity="1" /><path d="M180,780 l40,-30 l30,18 l40,-36 l40,20" fill="none" stroke="#3A4C7A" stroke-width="3"/><rect x="168" y="814" width="132.0" height="34" rx="10" fill="#2A3A61" opacity="1" /></g><circle cx="150" cy="620" r="22" fill="url(#orange)"/><text x="150" y="627" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1A0F00" text-anchor="middle" letter-spacing="0" opacity="1">6</text><text x="300.0" y="908" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E8EAF0" text-anchor="middle" letter-spacing="0" opacity="1">Order placed</text>
+</svg>
