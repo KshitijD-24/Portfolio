@@ -204,6 +204,44 @@ export const projects: Project[] = [
               }
             ]
           }
+        ],
+        "flows": [
+          {
+            "title": "One-time transfer",
+            "steps": [
+              "Open Transactions → One-time transfer",
+              "Choose the account, beneficiary and amount",
+              "Review the payment details",
+              "Verify with OTP and view confirmation"
+            ]
+          },
+          {
+            "title": "Add a beneficiary",
+            "steps": [
+              "Open Banking Services → Manage beneficiaries",
+              "Choose an IDSSPL Bank or other-bank beneficiary",
+              "Enter the beneficiary and account details",
+              "Verify with OTP and save the beneficiary"
+            ]
+          },
+          {
+            "title": "Review a scheduled payment",
+            "steps": [
+              "Open the scheduled payments list",
+              "Select a payment to view its details",
+              "Review the beneficiary, amount and date",
+              "Open Edit Details to update the schedule"
+            ]
+          },
+          {
+            "title": "Request a cheque book",
+            "steps": [
+              "Open Banking Services → Cheque book request",
+              "Select the account and request details",
+              "Review the request and verify with OTP",
+              "View confirmation and track the request status"
+            ]
+          }
         ]
       },
       {
@@ -345,6 +383,44 @@ export const projects: Project[] = [
                 "src": "/images/projects/corporate-banking/admin/roles.webp",
                 "label": "Users and roles"
               }
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "title": "Manage company accounts",
+            "steps": [
+              "Find the company in the company directory",
+              "Open its profile → Accounts",
+              "Review linked accounts and channel access",
+              "Check the account configuration for the company"
+            ]
+          },
+          {
+            "title": "Review users and authority",
+            "steps": [
+              "Open the company profile → Users & Roles",
+              "Find the user in the company user list",
+              "Review maker, checker and approver authority",
+              "Check the user’s assigned access and limits"
+            ]
+          },
+          {
+            "title": "Review approval workflows",
+            "steps": [
+              "Open the company profile → Workflows",
+              "Select the company or department workflow",
+              "Review maker, checker and approver stages",
+              "Check the users assigned to each stage"
+            ]
+          },
+          {
+            "title": "Review company compliance",
+            "steps": [
+              "Find the company and check its KYC status",
+              "Open the company profile → KYC Documents",
+              "Review company documents and verification details",
+              "Check the company overview for onboarding status"
             ]
           }
         ]
