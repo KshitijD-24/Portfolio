@@ -3,22 +3,27 @@
 import { useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, ExternalLink, X } from "lucide-react";
 import type { Project } from "@/types";
-import { ProjectGallery } from "./ProjectGallery";
-import { CaseStudyStory } from "./CaseStudyStory";
+import dynamic from "next/dynamic";
+
+const ProjectGallery = dynamic(() => import("./ProjectGallery").then((m) => m.ProjectGallery), {
+  loading: () => <div className="aspect-[16/10] rounded-md border border-mist/10 bg-navy/30" role="status" aria-label="Loading project preview" />,
+});
+const CaseStudyStory = dynamic(() => import("./CaseStudyStory").then((m) => m.CaseStudyStory));
 
 /**
  * Card + detailed presentation in a native <dialog> (focus trapping, Esc to close,
- * and the full case study stays in the server HTML for search engines).
+ * and detailed galleries mount only when opened to avoid startup media downloads).
  */
 export function CaseStudyCard({ project, index, mockup }: { project: Project; index: number; mockup: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
   const titleId = `${project.id}-title`;
 
   return (
     <article className="group relative h-full" data-reveal>
       <button
         type="button"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={() => { setIsOpen(true); dialogRef.current?.showModal(); }}
         className="hud flex h-full w-full flex-col overflow-hidden text-left transition duration-500 ease-orbit [transform-style:preserve-3d] hover:-translate-y-1.5 hover:border-orange/40 hover:shadow-[0_30px_80px_-20px_rgba(252,163,17,0.25)]"
         aria-haspopup="dialog"
         aria-label={`Open case study: ${project.name}`}
@@ -44,6 +49,7 @@ export function CaseStudyCard({ project, index, mockup }: { project: Project; in
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
+        onClose={() => setIsOpen(false)}
         onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
         className="m-auto max-h-[92svh] w-[min(96vw,1180px)] fixed inset-0 h-fit overflow-y-auto hud hud-solid p-0 text-white backdrop:bg-black/75 backdrop:backdrop-blur-sm"
       >
@@ -61,7 +67,7 @@ export function CaseStudyCard({ project, index, mockup }: { project: Project; in
             {project.name}
           </h3>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-mist/75">{project.overview}</p>
-          <ProjectVariants project={project} mockup={mockup} />
+          {isOpen && <ProjectVariants project={project} mockup={mockup} />}
         </div>
       </dialog>
     </article>

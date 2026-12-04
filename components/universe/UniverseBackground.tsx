@@ -28,22 +28,21 @@ export function UniverseBackground() {
     setQuality(detectQuality());
   }, []);
 
-  // defer three.js until the page has loaded and the main thread is idle
+  // Paint the lightweight page first; enhance it with WebGL during idle time.
   useEffect(() => {
     let idle = 0;
     let timer = 0;
+    let cancelled = false;
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
-    const start = () => {
-      if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setMount(true), { timeout: 900 });
-      else timer = window.setTimeout(() => setMount(true), 150);
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    timer = window.setTimeout(() => {
+      if (w.requestIdleCallback) idle = w.requestIdleCallback(() => { if (!cancelled) setMount(true); }, { timeout: 1200 });
+      else if (!cancelled) setMount(true);
+    }, 1000);
     return () => {
-      window.removeEventListener("load", start);
+      cancelled = true;
       if (idle) w.cancelIdleCallback?.(idle);
       window.clearTimeout(timer);
     };
@@ -53,9 +52,9 @@ export function UniverseBackground() {
 
   return (
     <>
-      <div className="fixed inset-0 z-0" aria-hidden={webgl !== "unsupported"}>
-        {/* the static universe is only for devices without WebGL; everyone else waits behind the loader */}
-        {webgl === "unsupported" && (
+      <div className="fixed inset-0 z-0" aria-hidden={ready && webgl !== "unsupported"}>
+        {/* Rendered in the initial HTML, so content never waits for the 3D scene. */}
+        {(!ready || webgl === "unsupported") && (
           <div className="absolute inset-0">
             <StaticUniverse interactive onSelect={(id) => universeStore.setState({ selectedPlanet: id })} />
           </div>

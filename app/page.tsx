@@ -1,4 +1,3 @@
-import { LoadingScreen } from "@/components/loading/LoadingScreen";
 import { Navbar } from "@/components/navigation/Navbar";
 import { ReturnToSystemButton } from "@/components/navigation/ReturnToSystemButton";
 import { UniverseBackground } from "@/components/universe/UniverseBackground";
@@ -68,7 +67,6 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <LoadingScreen />
       <Singularity />
       <Navbar />
       <div className="top-fade" aria-hidden />

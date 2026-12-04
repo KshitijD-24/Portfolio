@@ -65,17 +65,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/**
- * Runs before first paint: skips the loader on repeat visits in this tab
- * session, so returning visitors land on content immediately.
- */
-const loaderGate = `try{if(sessionStorage.getItem('universe-visited')){document.documentElement.classList.add('skip-loader')}}catch(e){}`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${lekton.variable} ${heading.variable}`} suppressHydrationWarning>
       <body className="min-h-svh font-sans text-white">
-        <script dangerouslySetInnerHTML={{ __html: loaderGate }} />
         {children}
       </body>
     </html>
