@@ -141,12 +141,16 @@ export interface Project {
   outcomes: string[];
   mockup: MockupKind;
   screenshots?: ProjectMedia[];
+  /** Related products with independent galleries and case-study details. */
+  variants?: ProjectVariant[];
   /** optional animated story cards that replace the plain details list (all six cards share one size) */
   story?: ProjectStory;
   /** optional step-by-step user flows shown under the details */
   flows?: { title: string; steps: string[] }[];
   link?: ExternalLink;
 }
+
+export type ProjectVariant = Omit<Project, "variants"> & { tabLabel: string };
 
 export interface Experience {
   id: string;

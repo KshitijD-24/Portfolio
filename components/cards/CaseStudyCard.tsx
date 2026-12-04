@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, ExternalLink, X } from "lucide-react";
 import type { Project } from "@/types";
 import { ProjectGallery } from "./ProjectGallery";
@@ -61,6 +61,67 @@ export function CaseStudyCard({ project, index, mockup }: { project: Project; in
             {project.name}
           </h3>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-mist/75">{project.overview}</p>
+          <ProjectVariants project={project} mockup={mockup} />
+        </div>
+      </dialog>
+    </article>
+  );
+}
+
+function ProjectVariants({ project, mockup }: { project: Project; mockup: ReactNode }) {
+  const [activeId, setActiveId] = useState(project.variants?.[0]?.id ?? project.id);
+  const selected = project.variants?.find((variant) => variant.id === activeId) ?? project;
+  const variants = project.variants;
+  const panelId = project.id + "-project-panel";
+
+  return (
+    <>
+      {variants?.length ? (
+        <div role="tablist" aria-label="Choose banking project" className="mt-6 flex flex-wrap gap-2">
+          {variants.map((variant, i) => (
+            <button
+              key={variant.id}
+              id={project.id + "-tab-" + variant.id}
+              type="button"
+              role="tab"
+              aria-selected={selected.id === variant.id}
+              aria-controls={panelId}
+              tabIndex={selected.id === variant.id ? 0 : -1}
+              onClick={() => setActiveId(variant.id)}
+              onKeyDown={(event) => {
+                const offset = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+                const next = event.key === "Home" ? 0 : event.key === "End" ? variants.length - 1 : offset ? (i + offset + variants.length) % variants.length : -1;
+                if (next < 0) return;
+                event.preventDefault();
+                event.stopPropagation();
+                setActiveId(variants[next].id);
+                const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role=tab]");
+                buttons?.[next]?.focus();
+              }}
+              className={"sf-chip px-5 py-3 font-display text-xs tracking-[0.12em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange " + (selected.id === variant.id ? "border-orange bg-orange/10 text-orange" : "text-mist/70 hover:text-white")}
+            >
+              {variant.tabLabel}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <div
+        id={variants?.length ? panelId : undefined}
+        role={variants?.length ? "tabpanel" : undefined}
+        aria-labelledby={variants?.length ? project.id + "-tab-" + selected.id : undefined}
+        tabIndex={variants?.length ? 0 : undefined}
+        className="outline-none"
+      >
+        {variants?.length ? <p className="mt-5 max-w-3xl text-base leading-relaxed text-mist/75">{selected.overview}</p> : null}
+        <ProjectDetails key={selected.id} project={selected} mockup={mockup} />
+      </div>
+    </>
+  );
+}
+
+function ProjectDetails({ project, mockup }: { project: Project; mockup: ReactNode }) {
+  return (
+    <>
           {project.link && (
             <a
               href={project.link.href}
@@ -121,9 +182,7 @@ export function CaseStudyCard({ project, index, mockup }: { project: Project; in
               </div>
             </section>
           ) : null}
-        </div>
-      </dialog>
-    </article>
+    </>
   );
 }
 

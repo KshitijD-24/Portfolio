@@ -62,6 +62,294 @@ export const projects: Project[] = [
       "One connected journey from bank-side onboarding to day-to-day corporate banking",
       "Secure, role-based transaction authorisation for corporate teams",
     ],
+    variants: [
+      {
+        "category": "Enterprise B2B · Web",
+        "role": "UI/UX Designer · IDSSPL Technologies",
+        "technologies": [
+          "Figma",
+          "User Flows",
+          "Information Architecture",
+          "Design System",
+          "Prototyping"
+        ],
+        "mockup": "dashboard",
+        "id": "corporate-banking-client",
+        "name": "Corporate Banking",
+        "tabLabel": "Corporate Banking",
+        "overview": "A banking workspace for corporate finance teams to view accounts, prepare payments and review transactions through maker and checker flows.",
+        "problem": "Corporate finance teams need to work across multiple accounts and payment types while keeping batch details, approval ownership and transaction status clear.",
+        "solution": "A cash overview, consistent payment forms, structured payroll validation and a dedicated checker queue connect preparation, review and submission.",
+        "features": [
+          "Corporate ID, user credentials and identity verification screens",
+          "Cash position, inflow, outflow, recent transactions and alerts",
+          "Account overview and account statements",
+          "One-time, vendor and bulk payroll payment flows with review and submission",
+          "Checker queues and payment details for review and authorization",
+          "Beneficiaries, scheduled payment details and banking service requests"
+        ],
+        "outcomes": [
+          "Designed the journey from sign-in and cash overview to payroll submission and checker review",
+          "Made payment totals, validation results, checker assignment and submission references visible at the relevant steps",
+          "Used consistent navigation, tables, status labels and feedback across the corporate banking screens"
+        ],
+        "story": {
+          "mobileCardHeight": 600,
+          "role": {
+            "org": "IDSSPL Technologies",
+            "lead": "UI/UX Designer for Corporate Banking — shaping account visibility, payment preparation, payroll submission and checker review.",
+            "steps": [
+              "User flows",
+              "Wireframes",
+              "UI design",
+              "Prototyping"
+            ]
+          },
+          "techCaption": "Designed in Figma with reusable web UI patterns and connected user flows.",
+          "problem": {
+            "meta": "The corporate finance challenge",
+            "lead": "Teams manage multiple accounts and payment types. Each transaction needs a clear owner, review path and status.",
+            "points": [
+              "Cash and transaction activity span several accounts",
+              "Payroll files need validation before submission",
+              "Makers and checkers need clear handoffs"
+            ]
+          },
+          "solution": {
+            "meta": "From overview to checker review",
+            "lead": "A cash overview, guided payment steps and a dedicated approval queue connect the corporate banking journey.",
+            "meterLabel": "Payment journey",
+            "meterRight": "Prepare · validate · review · submit",
+            "meterValue": 100,
+            "ops": [
+              "Account overview",
+              "Prepare payroll",
+              "Review batch",
+              "Checker review"
+            ],
+            "note": "Validation, totals, checker assignment and a submission reference at the right steps."
+          },
+          "features": [
+            {
+              "label": "Sign-in & identity verification",
+              "icon": "login"
+            },
+            {
+              "label": "Accounts, cash flow & statements",
+              "icon": "list"
+            },
+            {
+              "label": "Single, vendor & payroll payments",
+              "icon": "transfer"
+            },
+            {
+              "label": "Checker review & authorization",
+              "icon": "handover"
+            },
+            {
+              "label": "Beneficiaries & scheduled payments",
+              "icon": "onboard"
+            },
+            {
+              "label": "Banking service requests",
+              "icon": "receipt"
+            }
+          ],
+          "outcomes": [
+            "Designed the journey from sign-in and cash overview to payroll submission and checker review",
+            "Made payment totals, validation results, checker assignment and submission references visible at the relevant steps",
+            "Used consistent navigation, tables, status labels and feedback across the corporate banking screens"
+          ]
+        },
+        "screenshots": [
+          {
+            "kind": "video",
+            "bare": true,
+            "src": "/images/projects/corporate-banking/corporate/flow.mp4",
+            "poster": "/images/projects/corporate-banking/corporate/flow-poster.jpg",
+            "thumb": "/images/projects/corporate-banking/corporate/thumbs/flow.webp",
+            "alt": "Corporate Banking — design walkthrough"
+          },
+          {
+            "bare": true,
+            "src": "/images/projects/corporate-banking/corporate/slide-dashboard.webp",
+            "thumb": "/images/projects/corporate-banking/corporate/thumbs/slide-dashboard.webp",
+            "alt": "Corporate Banking — cash overview"
+          },
+          {
+            "bare": true,
+            "src": "/images/projects/corporate-banking/corporate/slide-payroll.webp",
+            "thumb": "/images/projects/corporate-banking/corporate/thumbs/slide-payroll.webp",
+            "alt": "Corporate Banking — payroll payment"
+          },
+          {
+            "bare": true,
+            "src": "/images/projects/corporate-banking/corporate/slide-approvals.webp",
+            "thumb": "/images/projects/corporate-banking/corporate/thumbs/slide-approvals.webp",
+            "alt": "Corporate Banking — checker review"
+          },
+          {
+            "kind": "laptops",
+            "src": "/images/projects/corporate-banking/corporate/accounts.webp",
+            "thumb": "/images/projects/corporate-banking/corporate/thumbs/laptops.webp",
+            "alt": "Corporate Banking — accounts and banking services",
+            "screens": [
+              {
+                "src": "/images/projects/corporate-banking/corporate/accounts.webp",
+                "label": "Accounts overview"
+              },
+              {
+                "src": "/images/projects/corporate-banking/corporate/services.webp",
+                "label": "Banking services"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "category": "Enterprise B2B · Web",
+        "role": "UI/UX Designer · IDSSPL Technologies",
+        "technologies": [
+          "Figma",
+          "User Flows",
+          "Information Architecture",
+          "Design System",
+          "Prototyping"
+        ],
+        "mockup": "dashboard",
+        "id": "corporate-banking-admin",
+        "name": "Admin Panel",
+        "tabLabel": "Admin Panel",
+        "overview": "A bank-side workspace for onboarding corporate companies, linking accounts, assigning users and configuring services and approval workflows.",
+        "problem": "Bank staff need to connect company records, accounts, user authority and approval rules without losing context between configuration steps.",
+        "solution": "A company directory and a staged onboarding flow connect customer lookup, banking access, users and roles, workflows, services and final review.",
+        "features": [
+          "Company directory with search, filters, KYC and onboarding status",
+          "Core Banking customer lookup and review of company and KYC information",
+          "Link existing accounts and configure channel access",
+          "Create users and assign maker, checker and approver authority",
+          "Configure department and company approval workflows",
+          "Enable services, review the onboarding configuration and manage company profiles"
+        ],
+        "outcomes": [
+          "Designed company onboarding from customer lookup through banking, user and workflow configuration to final review",
+          "Connected the company directory with profiles, linked accounts and user administration",
+          "Created consistent step navigation, role controls and status patterns across the Admin Panel"
+        ],
+        "story": {
+          "mobileCardHeight": 600,
+          "role": {
+            "org": "IDSSPL Technologies",
+            "lead": "UI/UX Designer for the Admin Panel — shaping company onboarding, account linking, user authority and approval workflow configuration.",
+            "steps": [
+              "User flows",
+              "Wireframes",
+              "UI design",
+              "Prototyping"
+            ]
+          },
+          "techCaption": "Designed in Figma with reusable web UI patterns and connected user flows.",
+          "problem": {
+            "meta": "The bank administration challenge",
+            "lead": "A company’s banking access depends on connected records, accounts, people and approval rules.",
+            "points": [
+              "Company and KYC details need a shared context",
+              "Accounts and user authority require careful setup",
+              "Workflow stages need the right roles and users"
+            ]
+          },
+          "solution": {
+            "meta": "A guided company setup",
+            "lead": "A company directory and a staged onboarding flow keep related configuration steps connected.",
+            "meterLabel": "Onboarding journey",
+            "meterRight": "Company · accounts · users · workflows",
+            "meterValue": 100,
+            "ops": [
+              "Company lookup",
+              "Link accounts",
+              "Assign roles",
+              "Review setup"
+            ],
+            "note": "Review the company record, banking access, users, services and workflows before submission."
+          },
+          "features": [
+            {
+              "label": "Company search, filters & status",
+              "icon": "search"
+            },
+            {
+              "label": "Customer lookup & KYC review",
+              "icon": "onboard"
+            },
+            {
+              "label": "Linked accounts & channel access",
+              "icon": "card"
+            },
+            {
+              "label": "Users, roles & authority",
+              "icon": "login"
+            },
+            {
+              "label": "Department approval workflows",
+              "icon": "handover"
+            },
+            {
+              "label": "Services, profiles & final review",
+              "icon": "receipt"
+            }
+          ],
+          "outcomes": [
+            "Designed company onboarding from customer lookup through banking, user and workflow configuration to final review",
+            "Connected the company directory with profiles, linked accounts and user administration",
+            "Created consistent step navigation, role controls and status patterns across the Admin Panel"
+          ]
+        },
+        "screenshots": [
+          {
+            "kind": "video",
+            "bare": true,
+            "src": "/images/projects/corporate-banking/admin/flow.mp4",
+            "poster": "/images/projects/corporate-banking/admin/flow-poster.jpg",
+            "thumb": "/images/projects/corporate-banking/admin/thumbs/flow.webp",
+            "alt": "Admin Panel — design walkthrough"
+          },
+          {
+            "bare": true,
+            "src": "/images/projects/corporate-banking/admin/slide-company-list.webp",
+            "thumb": "/images/projects/corporate-banking/admin/thumbs/slide-company-list.webp",
+            "alt": "Admin Panel — company directory"
+          },
+          {
+            "bare": true,
+            "src": "/images/projects/corporate-banking/admin/slide-overview.webp",
+            "thumb": "/images/projects/corporate-banking/admin/thumbs/slide-overview.webp",
+            "alt": "Admin Panel — company profile"
+          },
+          {
+            "bare": true,
+            "src": "/images/projects/corporate-banking/admin/slide-workflows.webp",
+            "thumb": "/images/projects/corporate-banking/admin/thumbs/slide-workflows.webp",
+            "alt": "Admin Panel — approval workflows"
+          },
+          {
+            "kind": "laptops",
+            "src": "/images/projects/corporate-banking/admin/accounts.webp",
+            "thumb": "/images/projects/corporate-banking/admin/thumbs/laptops.webp",
+            "alt": "Admin Panel — company accounts and user roles",
+            "screens": [
+              {
+                "src": "/images/projects/corporate-banking/admin/accounts.webp",
+                "label": "Company accounts"
+              },
+              {
+                "src": "/images/projects/corporate-banking/admin/roles.webp",
+                "label": "Users and roles"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     screenshots: [
       { src: "/images/projects/corporate-banking.svg", alt: "Corporate Banking & Admin — overview" },
       { src: "/images/projects/corporate-banking-screens.svg", alt: "Corporate Banking & Admin — key screens" },

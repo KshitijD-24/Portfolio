@@ -78,7 +78,10 @@ interface StoryCard {
  */
 export function CaseStudyStory({ project }: { project: Project }) {
   const story = project.story!;
-  const reduce = useReducedMotion() ?? false;
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  const reduce = hydrated && prefersReducedMotion;
   const stageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(stageRef, { amount: 0.4 });
   const [active, setActive] = useState(0);
@@ -368,7 +371,7 @@ function ProblemBody({ lead, points, reduce }: { lead: string; points: string[];
 function SolutionBody({ lead, meterLabel, meterRight = "Daily target", meterValue = 85, ops, note, reduce }: { lead: string; meterLabel: string; meterRight?: string; meterValue?: number; ops: string[]; note: string; reduce: boolean }) {
   const opIcons = [QrCode, Send, CreditCard, PiggyBank];
   const icons2 = [QrCode, Wallet, UserPlus, Landmark];
-  const shoppingIcons: Record<string, LucideIcon> = { "Browse products": ShoppingBag, "Explore Discover": Sparkles, "Review cart": ReceiptText, "Track order": MapPin };
+  const shoppingIcons: Record<string, LucideIcon> = { "Browse products": ShoppingBag, "Explore Discover": Sparkles, "Review cart": ReceiptText, "Track order": MapPin, "Account overview": Wallet, "Prepare payroll": ClipboardList, "Review batch": ReceiptText, "Checker review": ListChecks, "Company lookup": Search, "Link accounts": Landmark, "Assign roles": UserCog, "Review setup": ListChecks };
   return (
     <>
       <Lead>{lead}</Lead>
