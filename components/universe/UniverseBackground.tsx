@@ -6,7 +6,7 @@ import { detectQuality, detectWebGL, type QualitySettings } from "@/lib/device";
 import { universeStore, useUniverse } from "@/lib/universe-store";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { StaticUniverse } from "./StaticUniverse";
-import { PlanetInfoPanel } from "@/components/planets/PlanetInfoPanel";
+const PlanetInfoPanel = dynamic(() => import("@/components/planets/PlanetInfoPanel").then((m) => m.PlanetInfoPanel));
 
 const UniverseCanvas = dynamic(() => import("./UniverseCanvas"), { ssr: false, loading: () => null });
 
@@ -22,6 +22,12 @@ export function UniverseBackground() {
   const webgl = useUniverse((s) => s.webgl);
   const ready = useUniverse((s) => s.sceneReady);
   const reduced = useReducedMotion();
+  const selectedPlanet = useUniverse((s) => s.selectedPlanet);
+  const [panelRequested, setPanelRequested] = useState(false);
+
+  useEffect(() => {
+    if (selectedPlanet) setPanelRequested(true);
+  }, [selectedPlanet]);
 
   useEffect(() => {
     universeStore.setState({ webgl: detectWebGL() ? "supported" : "unsupported" });
@@ -65,7 +71,7 @@ export function UniverseBackground() {
           </div>
         )}
       </div>
-      <PlanetInfoPanel />
+      {panelRequested && <PlanetInfoPanel />}
     </>
   );
 }
