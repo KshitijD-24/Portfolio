@@ -281,12 +281,12 @@ function MockupScreen({ item, compact = false }: { item: ProjectMedia; compact?:
 /** Walkthrough video, muted and looping, with a play/pause toggle. */
 function MockupVideo({ item }: { item: ProjectMedia }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
 
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
-    if (v.paused) void v.play();
+    if (v.paused) void v.play().catch(() => setPlaying(false));
     else v.pause();
   };
 
