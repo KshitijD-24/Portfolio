@@ -294,19 +294,18 @@ function PhonesMockup({ item }: { item: ProjectMedia }) {
 function MockupScreen({ item, compact = false }: { item: ProjectMedia; compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   const measure = () => {
     const el = ref.current;
-    if (el) setScrollable(el.scrollHeight > el.clientHeight + 8);
+    if (el) setScrollable(el.scrollHeight - el.clientHeight - el.scrollTop > 8);
   };
 
   return (
     <div className="absolute inset-0">
       <div
         ref={ref}
-        onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 24)}
-        className={cn("absolute inset-0 overflow-y-auto overscroll-contain", compact ? "no-scrollbar" : "screen-scroll")}
+        onScroll={measure}
+        className="no-scrollbar absolute inset-0 overflow-y-auto overscroll-contain"
         tabIndex={0}
         aria-label={`${item.alt} — scroll to see the whole screen`}
       >
@@ -318,15 +317,13 @@ function MockupScreen({ item, compact = false }: { item: ProjectMedia; compact?:
           className={cn(
             "pointer-events-none absolute inset-x-0 flex justify-center transition-opacity duration-700",
             compact ? "bottom-[5%]" : "bottom-3",
-            scrolled ? "opacity-0" : "opacity-100",
           )}
-          aria-hidden
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange/60 bg-[#0a1226]/90 py-1.5 pl-3.5 pr-3 font-display text-[9px] leading-none text-orange uppercase shadow-[0_6px_16px_rgba(0,0,0,0.45)] backdrop-blur-sm">
+          <button type="button" onClick={() => ref.current?.scrollBy({ top: ref.current.clientHeight * 0.8, behavior: "smooth" })} aria-label={`Scroll down: ${item.alt}`} className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-orange/60 bg-[#0a1226]/90 py-1.5 pl-3.5 pr-3 font-display text-[9px] leading-none text-orange uppercase shadow-[0_6px_16px_rgba(0,0,0,0.45)] backdrop-blur-sm hover:bg-[#14213d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange">
             {/* negative margin cancels the trailing letter-spacing so text and icon sit centred */}
-            <span className="-mr-[0.25em] tracking-[0.25em]">Scroll</span>
+            <span className="-mr-[0.25em] tracking-[0.25em]">Scroll down</span>
             <svg viewBox="0 0 24 24" className="scroll-nudge h-3 w-3 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
-          </span>
+          </button>
         </span>
       )}
     </div>
