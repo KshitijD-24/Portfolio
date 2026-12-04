@@ -141,7 +141,10 @@ export interface Project {
   outcomes: string[];
   mockup: MockupKind;
   screenshots?: ProjectMedia[];
+  /** optional animated story cards that replace the plain details list (all six cards share one size) */
   story?: ProjectStory;
+  /** optional step-by-step user flows shown under the details */
+  flows?: { title: string; steps: string[] }[];
   link?: ExternalLink;
 }
 
@@ -194,14 +197,18 @@ export interface AboutContent {
  * - "image" (default): an illustration shown as-is.
  * - "screen": a real UI screen shown inside a desktop mockup; long screens scroll.
  * - "video": a walkthrough video shown inside a desktop mockup.
+ * - "phones": up to three mobile screens, each in its own phone mockup.
+ * - "laptops": two web screens, each in its own laptop mockup.
  */
 export interface ProjectMedia {
   src: string;
   alt: string;
-  kind?: "image" | "screen" | "video";
+  kind?: "image" | "screen" | "video" | "phones" | "laptops";
+  /** for "phones" / "laptops": the screens shown side by side (each scrolls on its own) */
+  screens?: { src: string; label: string }[];
   /** small preview for the thumbnail rail (defaults to src) */
   thumb?: string;
-  /** A finished slide or video with its own phone mockup and caption. */
+  /** a finished, self-contained design (slide or video with its own mockup): shown without the desktop frame or caption strip */
   bare?: boolean;
   /** still frame shown before a video plays */
   poster?: string;

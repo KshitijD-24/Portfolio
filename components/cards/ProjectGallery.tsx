@@ -49,6 +49,10 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
           <div key={current.src} className="gallery-fade absolute inset-0 bg-[#03060d]">
             <MockupVideo item={current} />
           </div>
+        ) : kind === "laptops" ? (
+          <LaptopsMockup key={current.src} item={current} />
+        ) : kind === "phones" ? (
+          <PhonesMockup key={current.src} item={current} />
         ) : (
           <DesktopMockup key={current.src} label={current.alt}>
             {kind === "video" ? <MockupVideo item={current} /> : <MockupScreen item={current} />}
@@ -144,8 +148,95 @@ function DesktopMockup({ children, label }: { children: ReactNode; label: string
   );
 }
 
+/** Two laptops side by side (the first in front, larger); each long screen scrolls inside its laptop. */
+function LaptopsMockup({ item }: { item: ProjectMedia }) {
+  const screens = item.screens ?? [{ src: item.src, label: item.alt }];
+  const sizes = ["50cqw", "41cqw"];
+  return (
+    <div className="gallery-fade absolute inset-0 overflow-hidden bg-[linear-gradient(160deg,#0b1a3a_0%,#081226_45%,#04070f_100%)]">
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div className="absolute -left-[8%] top-[5%] h-[70cqh] w-[70cqh] rounded-full bg-[#2563eb] opacity-35 blur-[60px]" />
+        <div className="absolute -right-[6%] bottom-[-10%] h-[60cqh] w-[60cqh] rounded-full bg-[#FCA311] opacity-20 blur-[70px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:6cqw_6cqw] [mask-image:radial-gradient(ellipse_at_50%_45%,#000_25%,transparent_75%)]" />
+        <div className="absolute bottom-[14%] left-1/2 h-[10cqh] w-[90cqw] -translate-x-1/2 rounded-[50%] bg-black/50 blur-[24px]" />
+        <svg className="absolute right-[7%] top-[9%] h-[4cqh] w-[4cqh] text-white/40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" /></svg>
+        <svg className="absolute bottom-[10%] left-[5%] h-[5cqh] w-[5cqh] text-[#FCA311]/50" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" /></svg>
+      </div>
+      <div className="absolute inset-x-0 bottom-[16%] flex items-end justify-center gap-[3cqw]">
+        {screens.slice(0, 2).map((sc, i) => (
+          <div key={sc.src} className="relative flex flex-col items-center" style={{ width: sizes[i] }}>
+            {/* lid: silver edge, black bezel, camera notch, 16:10 screen */}
+            <div className="w-[88%] rounded-t-[1.4cqw] bg-gradient-to-b from-[#c9ccd2] to-[#8d9099] p-[0.25cqw] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)]">
+              <div className="relative rounded-t-[1.2cqw] bg-[#050505] px-[0.9cqw] pb-[0.9cqw] pt-[1.1cqw]">
+                <span className="absolute left-1/2 top-[0.35cqw] h-[0.45cqw] w-[0.45cqw] -translate-x-1/2 rounded-full bg-[#1d2535]" aria-hidden />
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[0.2cqw] bg-white">
+                  <MockupScreen item={{ src: sc.src, alt: sc.label }} compact />
+                </div>
+              </div>
+            </div>
+            {/* base deck with the opening notch */}
+            <div className="relative h-[1.3cqw] w-full rounded-b-[1.2cqw] rounded-t-[0.25cqw] bg-gradient-to-b from-[#e3e5e9] via-[#b4b7bd] to-[#7d8087] shadow-[0_14px_24px_-8px_rgba(0,0,0,0.85)]">
+              <span className="absolute left-1/2 top-0 h-[0.45cqw] w-[14%] -translate-x-1/2 rounded-b-[0.5cqw] bg-[#8d9099]" aria-hidden />
+            </div>
+            <span className="mt-[2.2cqh] font-display text-[clamp(7px,1.15cqw,11px)] tracking-[0.2em] text-mist/60 uppercase">{sc.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Up to three phones side by side; each long screen scrolls inside its phone. */
+function PhonesMockup({ item }: { item: ProjectMedia }) {
+  const screens = item.screens ?? [{ src: item.src, label: item.alt }];
+  return (
+    <div className="gallery-fade absolute inset-0 flex items-start justify-center gap-[3cqw] overflow-hidden bg-[linear-gradient(160deg,#0b1a3a_0%,#081226_45%,#04070f_100%)] pt-[4cqh]">
+      {/* backdrop: colour glows, a faint grid, orbit rings and soft accents behind the phones */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div className="absolute -left-[8%] top-[10%] h-[70cqh] w-[70cqh] rounded-full bg-[#2563eb] opacity-35 blur-[60px]" />
+        <div className="absolute -right-[6%] bottom-[-10%] h-[60cqh] w-[60cqh] rounded-full bg-[#FCA311] opacity-20 blur-[70px]" />
+        <div className="absolute left-1/2 top-[30%] h-[40cqh] w-[60cqw] -translate-x-1/2 rounded-full bg-[#60a5fa] opacity-15 blur-[50px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:6cqw_6cqw] [mask-image:radial-gradient(ellipse_at_50%_45%,#000_25%,transparent_75%)]" />
+        <div className="absolute left-1/2 top-[44%] h-[120cqh] w-[120cqh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/10" />
+        <div className="absolute left-1/2 top-[44%] h-[86cqh] w-[86cqh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FCA311]/15" />
+        <span className="absolute left-[9%] top-[18%] h-1.5 w-1.5 rounded-full bg-[#FCA311] shadow-[0_0_12px_#FCA311]" />
+        <span className="absolute right-[10%] top-[28%] h-1 w-1 rounded-full bg-[#93c5fd] shadow-[0_0_10px_#93c5fd]" />
+        <span className="absolute bottom-[22%] left-[14%] h-1 w-1 rounded-full bg-white/70" />
+        <span className="absolute right-[16%] bottom-[30%] h-1.5 w-1.5 rounded-full bg-[#60a5fa] shadow-[0_0_12px_#60a5fa]" />
+        <svg className="absolute left-[6%] bottom-[14%] h-[5cqh] w-[5cqh] text-[#FCA311]/50" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" /></svg>
+        <svg className="absolute right-[7%] top-[12%] h-[4cqh] w-[4cqh] text-white/40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" /></svg>
+      </div>
+      {screens.map((sc) => (
+        <div key={sc.src} className="relative flex flex-col items-center">
+          {/* iPhone 16 Pro style frame: titanium band, black bezel, Dynamic Island, side buttons */}
+          <div
+            className="relative rounded-[6.4cqh] p-[0.42cqh] shadow-[0_24px_50px_-18px_rgba(0,0,0,0.95),inset_0_0_0_1px_rgba(255,255,255,0.35)]"
+            style={{
+              height: "78cqh",
+              aspectRatio: "439 / 911",
+              background: "linear-gradient(140deg,#8e8c87 0%,#ecebe6 14%,#8a8884 30%,#d6d3cd 52%,#77756f 72%,#e2dfd9 88%,#9b9893 100%)",
+            }}
+          >
+            <span className="absolute -left-[0.34cqh] top-[17%] h-[5%] w-[0.5cqh] rounded-sm bg-gradient-to-r from-[#6f6d69] via-[#d9d6d0] to-[#7a7873]" aria-hidden />
+            <span className="absolute -left-[0.34cqh] top-[25%] h-[9%] w-[0.5cqh] rounded-sm bg-gradient-to-r from-[#6f6d69] via-[#d9d6d0] to-[#7a7873]" aria-hidden />
+            <span className="absolute -left-[0.34cqh] top-[36%] h-[9%] w-[0.5cqh] rounded-sm bg-gradient-to-r from-[#6f6d69] via-[#d9d6d0] to-[#7a7873]" aria-hidden />
+            <span className="absolute -right-[0.34cqh] top-[29%] h-[13%] w-[0.5cqh] rounded-sm bg-gradient-to-r from-[#7a7873] via-[#d9d6d0] to-[#6f6d69]" aria-hidden />
+            <div className="h-full w-full rounded-[5.95cqh] bg-[#030303] p-[1.17cqh] shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.07)]">
+              <div className="relative h-full w-full overflow-hidden rounded-[4.8cqh] bg-white">
+                <MockupScreen item={{ src: sc.src, alt: sc.label }} compact />
+                <span className="pointer-events-none absolute left-1/2 top-[1.28cqh] z-10 h-[2.9cqh] w-[29%] -translate-x-1/2 rounded-full bg-black" aria-hidden />
+              </div>
+            </div>
+          </div>
+          <span className="mt-[1.6cqh] font-display text-[clamp(7px,1.15cqw,11px)] tracking-[0.2em] text-mist/60 uppercase">{sc.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** A full-length UI screen; long screens scroll inside the monitor. */
-function MockupScreen({ item }: { item: ProjectMedia }) {
+function MockupScreen({ item, compact = false }: { item: ProjectMedia; compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -160,7 +251,7 @@ function MockupScreen({ item }: { item: ProjectMedia }) {
       <div
         ref={ref}
         onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 24)}
-        className="screen-scroll absolute inset-0 overflow-y-auto overscroll-contain"
+        className={cn("absolute inset-0 overflow-y-auto overscroll-contain", compact ? "no-scrollbar" : "screen-scroll")}
         tabIndex={0}
         aria-label={`${item.alt} — scroll to see the whole screen`}
       >
@@ -170,14 +261,16 @@ function MockupScreen({ item }: { item: ProjectMedia }) {
       {scrollable && (
         <span
           className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-2 flex justify-center transition-opacity duration-700",
+            "pointer-events-none absolute inset-x-0 flex justify-center transition-opacity duration-700",
+            compact ? "bottom-[5%]" : "bottom-3",
             scrolled ? "opacity-0" : "opacity-100",
           )}
           aria-hidden
         >
-          <span className="flex items-center gap-1.5 rounded-full border border-orange/60 bg-[#0a1226]/85 px-3 py-1 font-display text-[9px] tracking-[0.25em] text-orange uppercase shadow-lg">
-            Scroll
-            <svg viewBox="0 0 24 24" className="h-3 w-3 animate-bounce" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round"><path d="M6 9l6 6 6-6" /></svg>
+          <span className="inline-flex items-center gap-2 rounded-full border border-orange/60 bg-[#0a1226]/90 py-1.5 pl-3.5 pr-3 font-display text-[9px] leading-none text-orange uppercase shadow-[0_6px_16px_rgba(0,0,0,0.45)] backdrop-blur-sm">
+            {/* negative margin cancels the trailing letter-spacing so text and icon sit centred */}
+            <span className="-mr-[0.25em] tracking-[0.25em]">Scroll</span>
+            <svg viewBox="0 0 24 24" className="scroll-nudge h-3 w-3 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
           </span>
         </span>
       )}

@@ -79,24 +79,48 @@ export function CaseStudyCard({ project, index, mockup }: { project: Project; in
           </div>
 
           {project.story && <CaseStudyStory project={project} />}
-          <dl className={project.story ? "sr-only" : "mt-10 grid gap-8 sm:grid-cols-2"}>
-            <Detail term="My role">{project.role}</Detail>
-            <Detail term="Technologies">
-              <ul className="flex flex-wrap gap-1.5">
-                {project.technologies.map((t) => (
-                  <li key={t} className="rounded-full bg-navy px-3 py-1 text-sm text-mist">{t}</li>
+          {/* with story cards, the full text stays in the page for screen readers and search engines */}
+          {(
+            <dl className={project.story ? "sr-only" : "mt-10 grid gap-8 sm:grid-cols-2"}>
+              <Detail term="My role">{project.role}</Detail>
+              <Detail term="Technologies">
+                <ul className="flex flex-wrap gap-1.5">
+                  {project.technologies.map((t) => (
+                    <li key={t} className="rounded-full bg-navy px-3 py-1 text-sm text-mist">{t}</li>
+                  ))}
+                </ul>
+              </Detail>
+              <Detail term="The problem">{project.problem}</Detail>
+              <Detail term="The solution">{project.solution}</Detail>
+              <Detail term="Key features">
+                <List items={project.features} />
+              </Detail>
+              <Detail term="Outcomes">
+                <List items={project.outcomes} />
+              </Detail>
+            </dl>
+          )}
+
+          {project.flows?.length ? (
+            <section className="mt-10" aria-label="Key user flows">
+              <p className="font-display text-xs tracking-[0.25em] text-orange uppercase">Key user flows</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {project.flows.map((f) => (
+                  <div key={f.title} className="hud hud-lite p-5">
+                    <p className="font-display text-sm tracking-[0.12em] text-white uppercase">{f.title}</p>
+                    <ol className="mt-3 space-y-2">
+                      {f.steps.map((step, i) => (
+                        <li key={step} className="flex gap-3 text-sm leading-relaxed text-mist/80">
+                          <span className="mt-0.5 font-display text-[0.7rem] text-orange">{String(i + 1).padStart(2, "0")}</span>
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
                 ))}
-              </ul>
-            </Detail>
-            <Detail term="The problem">{project.problem}</Detail>
-            <Detail term="The solution">{project.solution}</Detail>
-            <Detail term="Key features">
-              <List items={project.features} />
-            </Detail>
-            <Detail term="Outcomes">
-              <List items={project.outcomes} />
-            </Detail>
-          </dl>
+              </div>
+            </section>
+          ) : null}
         </div>
       </dialog>
     </article>
