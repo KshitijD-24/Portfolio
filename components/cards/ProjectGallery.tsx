@@ -36,7 +36,9 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
     <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_150px] md:gap-4">
       <div className="min-w-0">
       <figure className="relative aspect-[16/10] [container-type:size] overflow-hidden rounded-md border border-mist/10 bg-[#0a1226]">
-        {kind === "image" ? (
+        {current.presentation ? (
+          <ScreenPresentation key={current.src} item={current} />
+        ) : kind === "image" ? (
           // eslint-disable-next-line @next/next/no-img-element -- vector illustrations
           <img
             key={current.src}
@@ -60,7 +62,7 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
           </DesktopMockup>
         )}
 
-        {!current.bare && !current.description && (
+        {!current.bare && !current.description && !current.presentation && (
         <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 hidden bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-8 pr-32 font-display text-[0.7rem] tracking-[0.25em] text-mist/80 uppercase md:block">
           {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {current.alt}
         </figcaption>
@@ -74,7 +76,7 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
         )}
       </figure>
       {current.description && (
-        <div className="mt-4 border-l-2 border-orange/70 pl-4" aria-live="polite" aria-atomic="true">
+        <div className={cn("mt-4 border-l-2 border-orange/70 pl-4", current.presentation && "md:hidden")} aria-live="polite" aria-atomic="true">
           <p className="font-display text-xs tracking-[0.2em] text-orange uppercase">
             {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {current.alt}
           </p>
@@ -116,6 +118,49 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+
+/** A feature slide with a silver monitor and copy integrated into the composition. */
+function ScreenPresentation({ item }: { item: ProjectMedia }) {
+  const slide = item.presentation!;
+  const centered = slide.layout === "center";
+  return (
+    <div className="gallery-fade absolute inset-0 overflow-hidden bg-[linear-gradient(145deg,#0b1b3a,#050c19_70%,#03070e)]" aria-label={item.alt + " presentation"}>
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <div className="absolute -left-[15%] top-[12%] h-[80cqh] w-[80cqh] rounded-full bg-blue-600/25 blur-[7cqw]" />
+        <div className="absolute -right-[15%] -bottom-[40%] h-[90cqh] w-[90cqh] rounded-full bg-orange/25 blur-[8cqw]" />
+        <div className="absolute left-[20%] top-[8%] h-[85cqh] w-[85cqh] rounded-full border border-white/[0.04]" />
+        <div className="absolute left-[27%] top-[19%] h-[65cqh] w-[65cqh] rounded-full border border-orange/[0.07]" />
+        <svg className="absolute right-[6%] top-[9%] h-[2cqw] w-[2cqw] text-white/40" viewBox="0 0 24 24" fill="currentColor"><path d="m12 0 2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" /></svg>
+        <svg className="absolute left-[8%] bottom-[12%] h-[2.4cqw] w-[2.4cqw] text-orange/60" viewBox="0 0 24 24" fill="currentColor"><path d="m12 0 2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" /></svg>
+      </div>
+      <div className={cn("absolute z-10", centered ? "inset-x-[7%] top-[6%] text-center" : "left-[6%] top-[23%] w-[33%]")}>
+        <p className="font-display text-[1cqw] tracking-[0.3em] text-orange uppercase">• {slide.eyebrow}</p>
+        <h4 className={cn("mt-[1.7cqh] whitespace-pre-line font-display leading-[1.12] text-white uppercase", centered ? "text-[3.5cqw]" : "text-[4cqw]")}>{slide.headline}</h4>
+        {!centered && <p className="mt-[3cqh] text-[1.55cqw] leading-[1.6] text-[#a8b5cc]">{item.description}</p>}
+      </div>
+      <div className={cn("absolute [perspective:1200px]", centered ? "left-[23%] top-[28%] w-[59%]" : "right-[5%] top-[20%] w-[55%]")}>
+        <div className="relative" style={{ transform: centered ? undefined : "rotateY(-9deg) rotateZ(-2deg)", transformStyle: "preserve-3d" }}>
+          <div className="rounded-[1cqw] bg-[linear-gradient(130deg,#e3e5e8,#838a94_50%,#d7dade)] p-[0.48cqw] shadow-[0_3cqw_5cqw_-2cqw_rgba(0,0,0,0.9)]">
+            <div className="rounded-[0.7cqw] bg-[#05070a] p-[0.65cqw]">
+              <div className="relative aspect-video overflow-hidden rounded-[0.15cqw] bg-white">
+                <MockupScreen item={item} compact />
+              </div>
+            </div>
+          </div>
+          <div className="mx-auto h-[8cqh] w-[15%] bg-[linear-gradient(90deg,#6e7480,#c4c8cf_45%,#858c97)] [clip-path:polygon(18%_0,82%_0,100%_100%,0_100%)]" aria-hidden />
+          <div className="mx-auto h-[1.2cqh] w-[38%] rounded-[0.4cqw] bg-[linear-gradient(#e1e3e7,#8a929e)] shadow-[0_1cqh_2cqh_rgba(0,0,0,0.4)]" aria-hidden />
+        </div>
+      </div>
+      <div className={cn("absolute rounded-[1cqw] border border-white/[0.07] bg-[#0b162a]/95 px-[1.6cqw] py-[1.8cqh] shadow-xl", centered ? "left-[5%] top-[48%] max-w-[23%]" : "left-[29%] bottom-[14%] max-w-[34%]")}>
+        <p className="text-[0.9cqw] tracking-[0.15em] text-[#91a1bb] uppercase">{slide.calloutLabel}</p>
+        <p className="mt-[0.8cqh] font-semibold text-[1.55cqw] text-white">{slide.calloutValue}</p>
+        <div className="mt-[1.5cqh] h-[0.4cqh] w-[70%] rounded-full bg-orange/70" aria-hidden />
+      </div>
+      {centered && <p className="absolute inset-x-[15%] bottom-[3.5%] text-center text-[1.4cqw] leading-[1.5] text-[#a8b5cc]">{item.description}</p>}
     </div>
   );
 }

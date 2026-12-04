@@ -696,7 +696,14 @@ export const projects: Project[] = [
         "src": "/images/projects/cbs/user-master.webp",
         "thumb": "/images/projects/cbs/thumbs/user-master.webp",
         "alt": "User Master",
-        "description": "Review staff contact details, account status, roles and branch assignments in one structured table."
+        "description": "Review staff contact details, account status, roles and branch assignments in one structured table.",
+        "presentation": {
+          "eyebrow": "Staff administration",
+          "headline": "Every user.\nA clear role.",
+          "layout": "split",
+          "calloutLabel": "USER MASTER",
+          "calloutValue": "Status · Role · Branch"
+        }
       },
       {
         "kind": "screen",
@@ -704,7 +711,14 @@ export const projects: Project[] = [
         "src": "/images/projects/cbs/head-office-masters.webp",
         "thumb": "/images/projects/cbs/thumbs/head-office-masters.webp",
         "alt": "Head Office Masters",
-        "description": "Find head-office configuration modules through search, All Masters and Recently Used shortcuts."
+        "description": "Find head-office configuration modules through search, All Masters and Recently Used shortcuts.",
+        "presentation": {
+          "eyebrow": "Head-office configuration",
+          "headline": "Find the master.\nKeep work moving.",
+          "layout": "center",
+          "calloutLabel": "MASTER DIRECTORY",
+          "calloutValue": "Search. Browse. Open."
+        }
       },
       {
         "kind": "screen",
@@ -712,7 +726,14 @@ export const projects: Project[] = [
         "src": "/images/projects/cbs/locker-account.webp",
         "thumb": "/images/projects/cbs/thumbs/locker-account.webp",
         "alt": "Locker Account Details",
-        "description": "Group locker identifiers, linked customer accounts, contact details and nominee options in a bilingual form."
+        "description": "Group locker identifiers, linked customer accounts, contact details and nominee options in a bilingual form.",
+        "presentation": {
+          "eyebrow": "Locker services",
+          "headline": "Every locker detail,\nin one place.",
+          "layout": "split",
+          "calloutLabel": "LINKED INFORMATION",
+          "calloutValue": "Locker + customer"
+        }
       },
       {
         "kind": "screen",
@@ -720,7 +741,14 @@ export const projects: Project[] = [
         "src": "/images/projects/cbs/transactions.webp",
         "thumb": "/images/projects/cbs/thumbs/transactions.webp",
         "alt": "Transaction Workspace",
-        "description": "Choose daily branch tasks such as cash deposits, withdrawals, RTGS, transfers and loan-related transactions."
+        "description": "Choose daily branch tasks such as cash deposits, withdrawals, RTGS, transfers and loan-related transactions.",
+        "presentation": {
+          "eyebrow": "Branch transactions",
+          "headline": "Daily banking,\nwithin easy reach.",
+          "layout": "split",
+          "calloutLabel": "TRANSACTION WORKSPACE",
+          "calloutValue": "One clear starting point"
+        }
       },
       {
         "kind": "screen",
@@ -728,7 +756,14 @@ export const projects: Project[] = [
         "src": "/images/projects/cbs/customer-profile.webp",
         "thumb": "/images/projects/cbs/thumbs/customer-profile.webp",
         "alt": "Customer Profile",
-        "description": "Bring customer identity, account relationships, locker details, KYC status, alerts and recent activity into one overview."
+        "description": "Bring customer identity, account relationships, locker details, KYC status, alerts and recent activity into one overview.",
+        "presentation": {
+          "eyebrow": "Customer overview",
+          "headline": "The whole customer.\nOne clear view.",
+          "layout": "center",
+          "calloutLabel": "CUSTOMER CONTEXT",
+          "calloutValue": "Accounts · KYC · Alerts"
+        }
       }
     ],
     "story": {

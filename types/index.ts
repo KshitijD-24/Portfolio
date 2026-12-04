@@ -211,6 +211,8 @@ export interface ProjectMedia {
   description?: string;
   /** Physical monitor aspect ratio; defaults to 16:10. */
   screenAspectRatio?: number;
+  /** Editorial slide with an integrated monitor and short feature copy. */
+  presentation?: { eyebrow: string; headline: string; layout: "split" | "center"; calloutLabel: string; calloutValue: string };
   kind?: "image" | "screen" | "video" | "phones" | "laptops";
   /** for "phones" / "laptops": the screens shown side by side (each scrolls on its own) */
   screens?: { src: string; label: string }[];
