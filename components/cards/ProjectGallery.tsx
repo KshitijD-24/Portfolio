@@ -34,6 +34,7 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
 
   return (
     <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_150px] md:gap-4">
+      <div className="min-w-0">
       <figure className="relative aspect-[16/10] [container-type:size] overflow-hidden rounded-md border border-mist/10 bg-[#0a1226]">
         {kind === "image" ? (
           // eslint-disable-next-line @next/next/no-img-element -- vector illustrations
@@ -54,12 +55,12 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
         ) : kind === "phones" ? (
           <PhonesMockup key={current.src} item={current} />
         ) : (
-          <DesktopMockup key={current.src} label={current.alt}>
+          <DesktopMockup key={current.src} label={current.alt} aspectRatio={current.screenAspectRatio}>
             {kind === "video" ? <MockupVideo item={current} /> : <MockupScreen item={current} />}
           </DesktopMockup>
         )}
 
-        {!current.bare && (
+        {!current.bare && !current.description && (
         <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 hidden bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-8 pr-32 font-display text-[0.7rem] tracking-[0.25em] text-mist/80 uppercase md:block">
           {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {current.alt}
         </figcaption>
@@ -72,6 +73,15 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
           </div>
         )}
       </figure>
+      {current.description && (
+        <div className="mt-4 border-l-2 border-orange/70 pl-4" aria-live="polite" aria-atomic="true">
+          <p className="font-display text-xs tracking-[0.2em] text-orange uppercase">
+            {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {current.alt}
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-mist/80">{current.description}</p>
+        </div>
+      )}
+      </div>
 
       <ul className="flex gap-2 overflow-x-auto md:flex-col md:gap-3 md:overflow-visible" aria-label={`${title} images`}>
         {images.map((img, i) => (
@@ -126,10 +136,10 @@ function ArrowButton({ dir, onClick }: { dir: "prev" | "next"; onClick: () => vo
 }
 
 /** Monitor-style desktop frame: browser chrome, a 16:10 screen, neck and base. */
-function DesktopMockup({ children, label }: { children: ReactNode; label: string }) {
+function DesktopMockup({ children, label, aspectRatio = 1.6 }: { children: ReactNode; label: string; aspectRatio?: number }) {
   return (
     <div className="gallery-fade absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_50%_40%,rgba(20,33,61,0.9),rgba(5,8,18,1)_70%)] pb-[1.5%] pt-[1.5%]">
-      <div className="flex flex-col items-center" style={{ width: "min(92cqw, calc((100cqh - 6cqw - 26px) * 1.6))" }}>
+      <div className="flex flex-col items-center" style={{ width: `min(92cqw, calc((100cqh - 6cqw - 26px) * ${aspectRatio}))` }}>
         <div className="w-full rounded-[10px] border border-white/10 bg-[#0c111c] p-[0.8%] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(252,163,17,0.08)]">
           <div className="flex h-5 items-center gap-1.5 px-2 sm:h-6" aria-hidden>
             <span className="h-2 w-2 rounded-full bg-[#ff5f57]/80" />
@@ -139,7 +149,7 @@ function DesktopMockup({ children, label }: { children: ReactNode; label: string
               {label}
             </span>
           </div>
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[3px] bg-white">{children}</div>
+          <div className="relative w-full overflow-hidden rounded-[3px] bg-white" style={{ aspectRatio }}>{children}</div>
         </div>
         <div className="h-[clamp(8px,2.2cqw,18px)] w-[12%] bg-gradient-to-b from-[#1b2333] to-[#0d121d]" aria-hidden />
         <div className="h-[clamp(3px,0.7cqw,6px)] w-[28%] rounded-t-sm bg-[#1b2333] shadow-[0_6px_14px_rgba(0,0,0,0.6)]" aria-hidden />

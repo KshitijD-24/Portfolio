@@ -661,24 +661,182 @@ export const projects: Project[] = [
     mockup: "mobile-app",
   },
   {
-    id: "core-banking",
-    name: "Core Banking Solution (CBS)",
-    category: "Banking back-office · Web",
-    overview: "The core banking solution bank employees use to run daily branch operations — customers, accounts, deposits and loans.",
-    role: "UI/UX Designer · IDSSPL Technologies",
-    technologies: ["Figma", "Data-Heavy Dashboards", "Design System"],
-    problem: "Bank staff work through complex, high-volume operations where accuracy matters more than anything else.",
-    solution: "Complex financial data turned into clear dashboards, tables and visual hierarchies, built from the shared banking component library. [Add the modules you designed.]",
-    features: ["Back-office screens for bank employees", "Data-heavy tables and dashboards", "Shared components across banking products", "[Add a module you designed]"],
-    outcomes: ["[Add a verified outcome or your key contribution]"],
-    screenshots: [
-      { src: "/images/projects/core-banking.svg", alt: "Core Banking Solution — overview" },
-      { src: "/images/projects/core-banking-screens.svg", alt: "Core Banking Solution — key screens" },
-      { src: "/images/projects/core-banking-detail.svg", alt: "Core Banking Solution — interface detail" },
-      { src: "/images/projects/core-banking-flow.svg", alt: "Core Banking Solution — user flow" },
-      { src: "/images/projects/core-banking-kit.svg", alt: "Core Banking Solution — design system" },
+    "id": "core-banking",
+    "name": "Core Banking Solution (CBS)",
+    "category": "Banking back-office · Web",
+    "overview": "A core banking workspace for bank employees, connecting customer profiles, staff records, head-office masters, locker services and daily transactions.",
+    "role": "UI/UX Designer · IDSSPL Technologies",
+    "technologies": [
+      "Figma",
+      "Information Architecture",
+      "Design System",
+      "Interactive Prototyping",
+      "Desktop UI Design"
     ],
-    mockup: "data-table",
+    "problem": "Bank employees work across detailed records, configuration modules and transaction tasks. Dense tables and long forms need clear navigation, visible context and consistent controls.",
+    "solution": "A shared desktop interface combines structured tables, module shortcuts, grouped bilingual forms and a customer overview with clear status indicators.",
+    "features": [
+      "User Master with staff roles, status and branch assignments",
+      "Head-office master directory with search and recently used modules",
+      "Locker details grouped by locker, linked account and customer information",
+      "Transaction shortcuts for cash, RTGS, transfers and loan-related tasks",
+      "Customer overview with account relationships, KYC, alerts and activity",
+      "English and Marathi labels across operational screens"
+    ],
+    "outcomes": [
+      "Designed five connected operational views for branch and head-office staff",
+      "Organized dense records and forms into consistent tables, cards and sections",
+      "Made customer status, KYC alerts and account relationships visible in one profile"
+    ],
+    "mockup": "data-table",
+    "screenshots": [
+      {
+        "kind": "screen",
+        "screenAspectRatio": 1.7777777778,
+        "src": "/images/projects/cbs/user-master.webp",
+        "thumb": "/images/projects/cbs/thumbs/user-master.webp",
+        "alt": "User Master",
+        "description": "Review staff contact details, account status, roles and branch assignments in one structured table."
+      },
+      {
+        "kind": "screen",
+        "screenAspectRatio": 1.7777777778,
+        "src": "/images/projects/cbs/head-office-masters.webp",
+        "thumb": "/images/projects/cbs/thumbs/head-office-masters.webp",
+        "alt": "Head Office Masters",
+        "description": "Find head-office configuration modules through search, All Masters and Recently Used shortcuts."
+      },
+      {
+        "kind": "screen",
+        "screenAspectRatio": 1.7777777778,
+        "src": "/images/projects/cbs/locker-account.webp",
+        "thumb": "/images/projects/cbs/thumbs/locker-account.webp",
+        "alt": "Locker Account Details",
+        "description": "Group locker identifiers, linked customer accounts, contact details and nominee options in a bilingual form."
+      },
+      {
+        "kind": "screen",
+        "screenAspectRatio": 1.7777777778,
+        "src": "/images/projects/cbs/transactions.webp",
+        "thumb": "/images/projects/cbs/thumbs/transactions.webp",
+        "alt": "Transaction Workspace",
+        "description": "Choose daily branch tasks such as cash deposits, withdrawals, RTGS, transfers and loan-related transactions."
+      },
+      {
+        "kind": "screen",
+        "screenAspectRatio": 1.7777777778,
+        "src": "/images/projects/cbs/customer-profile.webp",
+        "thumb": "/images/projects/cbs/thumbs/customer-profile.webp",
+        "alt": "Customer Profile",
+        "description": "Bring customer identity, account relationships, locker details, KYC status, alerts and recent activity into one overview."
+      }
+    ],
+    "story": {
+      "mobileCardHeight": 600,
+      "role": {
+        "org": "IDSSPL Technologies",
+        "lead": "UI/UX Designer for CBS — designing staff records, head-office masters, locker forms, transaction entry points and customer profiles.",
+        "steps": [
+          "Information architecture",
+          "UI design",
+          "Design system",
+          "Prototyping"
+        ]
+      },
+      "techCaption": "Designed in Figma with reusable components, desktop layouts and interactive prototypes.",
+      "problem": {
+        "meta": "Daily banking operations",
+        "lead": "Bank staff need to move through detailed records and operational tasks while keeping the customer, branch and status in view.",
+        "points": [
+          "Dense tables with many record attributes",
+          "Long forms covering several types of information",
+          "Frequent switching between modules and customer details"
+        ]
+      },
+      "solution": {
+        "meta": "One consistent workspace",
+        "lead": "A shared navigation system connects structured records, grouped forms and clear entry points for everyday banking work.",
+        "meterLabel": "Operational screen areas",
+        "meterRight": "5 connected views",
+        "meterValue": 100,
+        "ops": [
+          "Staff records",
+          "Master modules",
+          "Locker services",
+          "Customer overview"
+        ],
+        "note": "Bilingual English and Marathi labels, breadcrumbs and visible status indicators."
+      },
+      "features": [
+        {
+          "label": "Staff roles, status and branch records",
+          "icon": "list"
+        },
+        {
+          "label": "Searchable head-office master directory",
+          "icon": "search"
+        },
+        {
+          "label": "Grouped locker account form",
+          "icon": "onboard"
+        },
+        {
+          "label": "Daily transaction entry points",
+          "icon": "transfer"
+        },
+        {
+          "label": "Customer accounts and relationships",
+          "icon": "card"
+        },
+        {
+          "label": "KYC summary, alerts and recent activity",
+          "icon": "tracking"
+        }
+      ],
+      "outcomes": [
+        "Designed five operational views for branch and head-office staff",
+        "Used a consistent hierarchy for tables, forms and module cards",
+        "Consolidated customer relationships, KYC and alerts in one overview"
+      ]
+    },
+    "flows": [
+      {
+        "title": "Review a customer profile",
+        "steps": [
+          "Open Customer → Customer Profile",
+          "Check identity, branch and account relationships",
+          "Review KYC status and customer alerts",
+          "Use the detail tabs or activity history for more context"
+        ]
+      },
+      {
+        "title": "Review staff access",
+        "steps": [
+          "Open MIS Activity → User Master",
+          "Find the staff record in the table",
+          "Check the user role, status and assigned branch",
+          "Use the available record actions or filter controls"
+        ]
+      },
+      {
+        "title": "Find a head-office master",
+        "steps": [
+          "Open MIS Activity → Head Office Master",
+          "Browse All Masters or Recently Used",
+          "Find the required module through search or the directory",
+          "Choose Open on the relevant master card"
+        ]
+      },
+      {
+        "title": "Prepare locker account details",
+        "steps": [
+          "Open Clerk → Locker → Locker Issue",
+          "Enter cupboard, locker type, locker number and key details",
+          "Link the savings account and customer record",
+          "Complete contact, operation and nominee details"
+        ]
+      }
+    ]
   },
   {
     id: "pigmy-agents",
