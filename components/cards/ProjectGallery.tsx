@@ -45,15 +45,21 @@ export function ProjectGallery({ images, title }: { images: GalleryImage[]; titl
             height={1000}
             className="gallery-fade h-full w-full object-contain"
           />
+        ) : kind === "video" && current.bare ? (
+          <div key={current.src} className="gallery-fade absolute inset-0 bg-[#03060d]">
+            <MockupVideo item={current} />
+          </div>
         ) : (
           <DesktopMockup key={current.src} label={current.alt}>
             {kind === "video" ? <MockupVideo item={current} /> : <MockupScreen item={current} />}
           </DesktopMockup>
         )}
 
+        {!current.bare && (
         <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 hidden bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-8 pr-32 font-display text-[0.7rem] tracking-[0.25em] text-mist/80 uppercase md:block">
           {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {current.alt}
         </figcaption>
+        )}
 
         {count > 1 && (
           <div className="absolute bottom-3 right-3 z-10 flex gap-2">

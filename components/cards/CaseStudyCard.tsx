@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { ArrowUpRight, ExternalLink, X } from "lucide-react";
 import type { Project } from "@/types";
 import { ProjectGallery } from "./ProjectGallery";
+import { CaseStudyStory } from "./CaseStudyStory";
 
 /**
  * Card + detailed presentation in a native <dialog> (focus trapping, Esc to close,
@@ -77,7 +78,8 @@ export function CaseStudyCard({ project, index, mockup }: { project: Project; in
             {project.screenshots?.length ? <ProjectGallery images={project.screenshots} title={project.name} /> : mockup}
           </div>
 
-          <dl className="mt-10 grid gap-8 sm:grid-cols-2">
+          {project.story && <CaseStudyStory project={project} />}
+          <dl className={project.story ? "sr-only" : "mt-10 grid gap-8 sm:grid-cols-2"}>
             <Detail term="My role">{project.role}</Detail>
             <Detail term="Technologies">
               <ul className="flex flex-wrap gap-1.5">

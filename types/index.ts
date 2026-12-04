@@ -141,6 +141,7 @@ export interface Project {
   outcomes: string[];
   mockup: MockupKind;
   screenshots?: ProjectMedia[];
+  story?: ProjectStory;
   link?: ExternalLink;
 }
 
@@ -200,6 +201,20 @@ export interface ProjectMedia {
   kind?: "image" | "screen" | "video";
   /** small preview for the thumbnail rail (defaults to src) */
   thumb?: string;
+  /** A finished slide or video with its own phone mockup and caption. */
+  bare?: boolean;
   /** still frame shown before a video plays */
   poster?: string;
+}
+
+/** Short, card-sized copy for the animated case-study stack. */
+export interface ProjectStory {
+  /** Optional extra room for longer mobile case-study copy. */
+  mobileCardHeight?: number;
+  role: { org: string; lead: string; steps: string[] };
+  techCaption: string;
+  problem: { lead: string; points: string[]; meta?: string };
+  solution: { lead: string; meterLabel: string; meterRight?: string; meterValue?: number; ops: string[]; note: string; meta?: string };
+  features: { label: string; icon: "login" | "list" | "collect" | "receipt" | "onboard" | "handover" | "card" | "transfer" | "rewards" | "deposit" | "search" | "shopping" | "video" | "tracking" }[];
+  outcomes: string[];
 }

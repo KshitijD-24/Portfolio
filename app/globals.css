@@ -463,3 +463,7 @@ h1.hero-name {
   font-family: "Techno Space", var(--font-heading-face), var(--font-display);
   letter-spacing: 0.02em;
 }
+
+/* case-study story stack: per-card timer bar */
+@keyframes story-progress { from { width: 0%; } to { width: 100%; } }
+.story-progress { width: 0%; animation-name: story-progress; animation-timing-function: linear; animation-fill-mode: forwards; }

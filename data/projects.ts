@@ -77,25 +77,99 @@ export const projects: Project[] = [
     category: "E-commerce · Personal project (design & development)",
     overview:
       "A redesign of the FirstClub grocery and café delivery app with a cleaner UI and simpler navigation across Home, Categories, Café, Discover and Orders — built as a working, installable web app.",
-    role: "Designer & developer · Personal project",
+    role: "UI/UX Designer & Developer",
     technologies: ["Figma", "HTML", "CSS", "JavaScript", "PWA"],
     problem:
-      "Quick-commerce shoppers want to find products in seconds, but crowded screens and deep navigation slow discovery and checkout.",
+      "The design challenge was to bring everyday groceries, café orders and promotional content into one mobile experience without making product discovery or checkout feel crowded.",
     solution:
-      "A cleaner navigation model, focused shopping journeys and a new discovery section — then a working PWA that proves the design in the browser.",
+      "I organised the app around Home, Categories, Café, Discover and Orders, with shared search and cart controls, a guided checkout, and a working PWA prototype to demonstrate the complete journey.",
     features: [
-      "Search (including voice search), filters and sorting",
-      "Product details, cart and ordering, plus saved items and notifications",
-      "“Watch & Discover”: shoppable videos, trending products, brand campaigns and curated collections",
-      "Installable PWA with offline support, built in HTML, CSS and JavaScript",
+      "Onboarding with shopping preferences and a demo phone-and-OTP sign-in flow",
+      "Grocery categories and café menus with product details, search, voice input, filters and sorting",
+      "Discover feed with offers, shoppable videos, brands and curated collections",
+      "Cart quantities, savings and delivery totals, saved addresses, and demo UPI, card, cash and wallet checkout",
+      "Order confirmation, simulated delivery tracking, order history and reorder",
+      "Profile editing, saved offers, videos and collections, notifications, and local device persistence",
     ],
-    outcomes: ["Redesign shipped as a working, installable web app with offline support"],
+    outcomes: [
+      "Built a working prototype from onboarding and product discovery through checkout, confirmation and order tracking",
+      "Created consistent mobile screens with reusable navigation, product cards, filters, sheets and feedback states",
+      "Implemented an installable PWA with app-shell caching and local storage for cart, preferences and orders",
+    ],
+    story: {
+      mobileCardHeight: 600,
+      "role": {
+        "org": "Personal project · Design & development",
+        "lead": "UI/UX Designer & Developer for FirstClub — designing the mobile shopping experience and building the grocery, café, discovery and ordering flows.",
+        "steps": [
+          "User flows",
+          "UI design",
+          "Prototyping",
+          "Development"
+        ]
+      },
+      "techCaption": "Designed in Figma. Built with HTML, CSS and vanilla JavaScript, with a service worker and local storage.",
+      "problem": {
+        "meta": "The shopping challenge",
+        "lead": "Groceries, café menus and offers share one app. Shoppers need a clear path from finding a product to placing an order.",
+        "points": [
+          "Competing content can make browsing feel crowded",
+          "Products need clear categories, search and filters",
+          "Checkout needs visible costs and clear next steps"
+        ]
+      },
+      "solution": {
+        "meta": "One connected shopping journey",
+        "lead": "Five clear tabs, shared shopping controls and a guided checkout connect discovery to order confirmation.",
+        "meterLabel": "Prototype journey",
+        "meterRight": "Browse · cart · checkout · track",
+        "meterValue": 100,
+        "ops": [
+          "Browse products",
+          "Explore Discover",
+          "Review cart",
+          "Track order"
+        ],
+        "note": "Built as an interactive PWA with demo login, payments and delivery tracking."
+      },
+      "features": [
+        {
+          "label": "Onboarding & shopping preferences",
+          "icon": "onboard"
+        },
+        {
+          "label": "Search, voice, filters & sorting",
+          "icon": "search"
+        },
+        {
+          "label": "Grocery categories & café menus",
+          "icon": "shopping"
+        },
+        {
+          "label": "Offers, videos, brands & collections",
+          "icon": "video"
+        },
+        {
+          "label": "Cart, addresses & demo checkout",
+          "icon": "receipt"
+        },
+        {
+          "label": "Order tracking, history & reorder",
+          "icon": "tracking"
+        }
+      ],
+      "outcomes": [
+        "Built a working prototype from onboarding and product discovery through checkout, confirmation and order tracking",
+        "Created consistent mobile screens with reusable navigation, product cards, filters, sheets and feedback states",
+        "Implemented an installable PWA with app-shell caching and local storage for cart, preferences and orders"
+      ]
+    },
     screenshots: [
-      { src: "/images/projects/firstclub.svg", alt: "FirstClub — overview" },
-      { src: "/images/projects/firstclub-screens.svg", alt: "FirstClub — key screens" },
-      { src: "/images/projects/firstclub-detail.svg", alt: "FirstClub — interface detail" },
-      { src: "/images/projects/firstclub-flow.svg", alt: "FirstClub — user flow" },
-      { src: "/images/projects/firstclub-kit.svg", alt: "FirstClub — design system" },
+      { kind: "video", bare: true, src: "/images/projects/firstclub/flow.mp4", poster: "/images/projects/firstclub/flow-poster.jpg", alt: "FirstClub — login to order placed" },
+      { bare: true, src: "/images/projects/firstclub/slide-home.webp", alt: "FirstClub — Home: everyday essentials" },
+      { bare: true, src: "/images/projects/firstclub/slide-cafe.webp", alt: "FirstClub — Café: fresh brews and bites" },
+      { bare: true, src: "/images/projects/firstclub/slide-checkout.webp", alt: "FirstClub — Checkout: review and confirm" },
+      { bare: true, src: "/images/projects/firstclub/slide-screens.webp?v=categories-cafe-discover", alt: "FirstClub — Categories, Café and Discover" },
     ],
     mockup: "mobile-app",
   },
