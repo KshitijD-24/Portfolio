@@ -14,7 +14,7 @@ export function PlanetChapterNav() {
 
   return (
     <nav aria-label="Solar system chapters" className="pointer-events-auto">
-      <ol className="flex snap-x gap-2 overflow-x-auto pb-2 [scrollbar-width:none] md:flex-wrap md:justify-center md:overflow-visible">
+      <ol className="grid grid-cols-2 gap-2 pb-2 sm:flex sm:flex-wrap sm:justify-center">
         {planets.map((p) => {
           const active = selected === p.id || hovered === p.id;
           const [c0, c1, c2] = p.colors;
@@ -29,7 +29,7 @@ export function PlanetChapterNav() {
                 onBlur={() => universeStore.setState({ hoveredPlanet: null })}
                 aria-pressed={selected === p.id}
                 className={cn(
-                  "sf-chip whitespace-nowrap py-2 pl-2 pr-4 text-left",
+                  "sf-chip min-h-11 w-full justify-start whitespace-nowrap py-2 pl-2 pr-4 text-left",
                   active ? "is-active text-white" : "text-mist/75 hover:text-white",
                 )}
               >

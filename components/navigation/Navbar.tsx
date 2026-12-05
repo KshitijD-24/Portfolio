@@ -52,7 +52,7 @@ export function Navbar() {
             <span className="absolute inset-0 rounded-full border border-orange/70" />
             <span className="size-2 rounded-full bg-orange shadow-[0_0_10px_rgba(252,163,17,0.8)]" />
           </span>
-          <span className="hidden sm:inline">{profile.initials}</span>
+          <span className="inline">{profile.initials}</span>
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -105,7 +105,7 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="glass pointer-events-auto absolute inset-x-4 top-20 rounded-3xl p-3 lg:hidden"
+        className="glass pointer-events-auto absolute inset-x-4 top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-3xl p-3 lg:hidden"
       >
         <ul className="grid gap-1">
           {items.map((item) => {

@@ -34,7 +34,7 @@ export function CaseStudyCard({ project, index, mockup }: { project: Project; in
             <p className="eyebrow">{String(index + 1).padStart(2, "0")} · {project.category}</p>
             <ArrowUpRight className="size-5 text-mist/60 transition group-hover:rotate-45 group-hover:text-orange" aria-hidden />
           </div>
-          <h3 className="mt-3 font-display text-2xl text-white [text-wrap:balance]">{project.name}</h3>
+          <h3 className="mt-3 font-display text-xl sm:text-2xl text-white [text-wrap:balance]">{project.name}</h3>
           <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-mist/70">{project.overview}</p>
           <ul className="mt-auto flex flex-wrap gap-1.5 pt-5" aria-label="Technologies">
             {project.technologies.slice(0, 4).map((t) => (
@@ -53,20 +53,20 @@ export function CaseStudyCard({ project, index, mockup }: { project: Project; in
         onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
         className="m-auto max-h-[92svh] w-[min(96vw,1180px)] fixed inset-0 h-fit overflow-y-auto hud hud-solid p-0 text-white backdrop:bg-black/75 backdrop:backdrop-blur-sm"
       >
-        <div className="relative p-6 sm:p-10">
+        <div className="relative p-4 sm:p-8 lg:p-10">
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="sf-chip absolute right-5 top-5 z-10 p-2.5 text-mist/80 hover:text-orange"
+            className="sf-chip absolute right-4 top-4 z-10 grid size-11 place-items-center text-mist/80 hover:text-orange"
             aria-label="Close case study"
           >
             <X className="size-5" />
           </button>
-          <p className="eyebrow">Case study · {project.category}</p>
-          <h3 id={titleId} className="mt-3 w-full pr-12 font-display [text-wrap:balance] text-3xl font-medium sm:text-4xl">
+          <p className="eyebrow pr-12">Case study · {project.category}</p>
+          <h3 id={titleId} className="mt-3 w-full pr-12 font-display [text-wrap:balance] text-[clamp(1.35rem,6vw,1.75rem)] font-medium sm:text-4xl">
             {project.name}
           </h3>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-mist/75">{project.overview}</p>
+          <p className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-mist/75">{project.overview}</p>
           {isOpen && <ProjectVariants project={project} mockup={mockup} />}
         </div>
       </dialog>

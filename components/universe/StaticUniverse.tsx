@@ -18,7 +18,7 @@ export function StaticUniverse({
       <div className="css-stars absolute inset-0 animate-twinkle opacity-80" />
 
       {/* the home solar system */}
-      <div className="absolute left-1/2 top-[42%] aspect-square w-[min(88vw,620px)] -translate-x-1/2 -translate-y-1/2 lg:left-[64%]">
+      <div className="absolute left-1/2 top-[23%] sm:top-[42%] aspect-square w-[min(88vw,620px)] -translate-x-1/2 -translate-y-1/2 lg:left-[64%]">
         <div className="absolute inset-0 [transform:rotateX(62deg)] [transform-style:preserve-3d]">
           {planets.map((p) => {
             const size = (p.visual.orbitRadius / 350) * 100;

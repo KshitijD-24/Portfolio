@@ -180,7 +180,7 @@ export function CaseStudyStory({ project }: { project: Project }) {
                       onClick={() => !isOpen && setActive(i)}
                       className={cn(
                         "flex w-full shrink-0 items-center gap-3 text-left",
-                        isOpen ? "cursor-default px-6 pt-5" : "h-full px-5 hover:bg-white/[0.03]",
+                        isOpen ? "cursor-default px-4 sm:px-6 pt-5" : "h-full px-5 hover:bg-white/[0.03]",
                       )}
                       aria-label={isOpen ? card.title : `Show ${card.title}`}
                     >
@@ -204,7 +204,7 @@ export function CaseStudyStory({ project }: { project: Project }) {
                       {isOpen && (
                         <m.div
                           key="body"
-                          className="relative flex min-h-0 flex-1 flex-col px-6 pb-6 pt-4"
+                          className="story-body no-scrollbar relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 sm:px-6 pb-6 pt-4"
                           initial={{ opacity: 0, y: reduce ? 0 : 14, filter: reduce ? "none" : "blur(6px)" }}
                           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                           exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.25 } }}
@@ -290,7 +290,7 @@ const item = (reduce: boolean, i: number, from: { x?: number; y?: number; scale?
 });
 
 function Lead({ children }: { children: ReactNode }) {
-  return <p className="text-base leading-relaxed text-mist/85">{children}</p>;
+  return <p className="shrink-0 text-sm sm:text-base leading-relaxed text-mist/85">{children}</p>;
 }
 
 function RoleBody({ lead, steps, reduce }: { lead: string; steps: string[]; reduce: boolean }) {
@@ -312,7 +312,7 @@ function RoleBody({ lead, steps, reduce }: { lead: string; steps: string[]; redu
               <span className="grid size-[22px] place-items-center rounded-full border border-orange/60 bg-[#0a1226] font-display text-[0.55rem] text-orange shadow-[0_0_12px_rgba(252,163,17,0.35)]">
                 {i + 1}
               </span>
-              <span className="text-sm leading-tight text-mist/80">{s}</span>
+              <span className="min-w-0 text-xs sm:text-sm leading-tight text-mist/80 [overflow-wrap:anywhere]">{s}</span>
             </m.li>
           ))}
         </ol>
