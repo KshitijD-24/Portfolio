@@ -28,7 +28,10 @@ export async function sendContactEmail(input: ContactInput): Promise<SendResult>
       }),
       signal: AbortSignal.timeout(15_000),
     });
-    const result = await res.json().catch(() => null) as { success?: boolean | string } | null;
+    const result = await res.json().catch(() => null) as { success?: boolean | string; message?: string } | null;
+    if (res.ok && result?.success !== true && result?.success !== "true" && /activation/i.test(result?.message ?? "")) {
+      return { ok: false, status: 503, error: "This contact form is awaiting email verification. Please email kshitijdorage26@gmail.com directly." };
+    }
     if (!res.ok || (result?.success !== true && result?.success !== "true")) {
       console.error("[contact] form delivery rejected", res.status);
       return { ok: false, status: 502, error: deliveryError };

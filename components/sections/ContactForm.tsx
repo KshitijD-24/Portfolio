@@ -147,9 +147,12 @@ export function ContactForm() {
             </p>
           )}
           {status.type === "error" && (
-            <p className="flex items-center gap-2 text-red-300">
-              <CircleAlert className="size-4" aria-hidden /> {status.message}
-            </p>
+            <div className="space-y-2">
+              <p className="flex items-center gap-2 text-red-300">
+                <CircleAlert className="size-4 shrink-0" aria-hidden /> {status.message}
+              </p>
+              <a className="inline-block text-orange underline underline-offset-4" href={"mailto:kshitijdorage26@gmail.com?subject=" + encodeURIComponent(values.subject || "Portfolio enquiry") + "&body=" + encodeURIComponent("Name: " + values.name + "\nEmail: " + values.email + "\n\n" + values.message)}>Send by email instead</a>
+            </div>
           )}
         </div>
       </div>
