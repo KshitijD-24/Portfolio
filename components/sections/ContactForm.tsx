@@ -143,7 +143,7 @@ export function ContactForm() {
         <div id="contact-status" role="status" aria-live="polite" className="text-sm">
           {status.type === "success" && (
             <p className="flex items-center gap-2 text-emerald-300">
-              <CircleCheck className="size-4" aria-hidden /> Message received — I'll get back to you soon.
+              <CircleCheck className="size-4" aria-hidden /> Message submitted — I'll get back to you soon.
             </p>
           )}
           {status.type === "error" && (
