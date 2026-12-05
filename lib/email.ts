@@ -16,7 +16,11 @@ export async function sendContactEmail(input: ContactInput): Promise<SendResult>
   if (provider === "formsubmit") {
     const res = await fetch("https://formsubmit.co/ajax/" + recipient, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/json", Accept: "application/json",
+        Referer: "https://kshitijdorageportfolio.vercel.app/",
+        Origin: "https://kshitijdorageportfolio.vercel.app",
+      },
       body: JSON.stringify({
         name: input.name, email: input.email, subject: input.subject, message: input.message,
         _replyto: input.email, _subject: "[Portfolio] " + input.subject, _template: "table",
