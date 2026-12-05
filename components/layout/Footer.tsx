@@ -1,17 +1,9 @@
+import { navigationItems as links } from "@/lib/navigation";
 import { ArrowUp } from "lucide-react";
 import { profile, siteConfig } from "@/data/portfolio";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
-const links = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Career", href: "#career" },
-  { label: "Internships", href: "#internships" },
-  { label: "Projects", href: "#projects" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "Resume", href: "#resume" },
-  { label: "Contact", href: "#contact" },
-];
+
 
 export function Footer() {
   return (

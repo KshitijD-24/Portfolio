@@ -24,8 +24,8 @@ const RELOAD_MS = 12000;
 type Phase = "idle" | "collapse" | "dark";
 
 const BLOCKS =
-  "main .hud, main .sf-btn, main .sf-chip, main img, main svg, main video, header nav > a, header nav .sf-btn, header nav button, header nav li, button.fixed, aside.fixed";
-const TEXT = "main h1, main h2, main h3, main h4, main p, main li, main dt, main dd, main blockquote, main figcaption, main span, main a";
+  "main .hud, main .sf-btn, main .sf-chip, main img, main svg, main video, footer nav, footer ul, header nav > a, header nav .sf-btn, header nav button, header nav li, button.fixed, aside.fixed";
+const TEXT = "footer p, footer a, main h1, main h2, main h3, main h4, main p, main li, main dt, main dd, main blockquote, main figcaption, main span, main a";
 const SMALL = "main [aria-hidden='true'], main hr";
 
 function inView(r: DOMRect) {
@@ -190,7 +190,8 @@ function shatter(el: HTMLElement, bx: number, by: number, horizon: number, maxR:
 
 export function Singularity() {
   const [phase, setPhase] = useState<Phase>("idle");
-  const [count, setCount] = useState(5);
+  const [count, setCount] = useState(12);
+  const [horizon, setHorizon] = useState({ x: 0, y: 0 });
   const active = useRef(false);
 
   useEffect(() => {
@@ -200,9 +201,14 @@ export function Singularity() {
     let raf = 0;
 
     const trigger = () => {
+      if (active.current) return;
       active.current = true;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const bh = { ...sceneState.bhScreen };
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof Element.prototype.animate !== "function";
+      const screen = sceneState.bhScreen;
+      const bh = screen.visible && screen.x >= 0 && screen.x <= innerWidth && screen.y >= 0 && screen.y <= innerHeight
+        ? { ...screen }
+        : { x: innerWidth / 2, y: innerHeight / 2, r: 48 };
+      setHorizon({ x: bh.x, y: bh.y });
       document.documentElement.style.overflow = "hidden";
       document.documentElement.setAttribute("data-singularity", "");
       setPhase("collapse");
@@ -219,7 +225,7 @@ export function Singularity() {
 
         // everything on screen is torn into pieces and drawn into the disk
         const { blocks, words } = collectPieces();
-        const all = [...blocks.map((el) => ({ el, word: false })), ...words.map((el) => ({ el, word: true }))];
+        const all = [...blocks.slice(0, innerWidth < 640 ? 4 : 12).map((el) => ({ el, word: false })), ...words.slice(0, innerWidth < 640 ? 50 : 120).map((el) => ({ el, word: true }))];
         let maxR = 1;
         for (const { el } of all) {
           const r = el.getBoundingClientRect();
@@ -252,7 +258,7 @@ export function Singularity() {
       const target = e.target as Element | null;
       if (target?.closest("a, button, input, textarea, select, label, summary, [role='dialog'], .hud, .sf-chip")) return;
       const bh = sceneState.bhScreen;
-      if (!bh.visible || Math.hypot(e.clientX - bh.x, e.clientY - bh.y) > bh.r) return;
+      if (!bh.visible || Math.hypot(e.clientX - bh.x, e.clientY - bh.y) > Math.max(44, bh.r)) return;
       e.preventDefault(); // no accidental text selection on rapid clicks
       const now = performance.now();
       clicks = now - last < CLICK_WINDOW ? clicks + 1 : 1;
@@ -261,8 +267,10 @@ export function Singularity() {
       if (clicks >= CLICKS_NEEDED) trigger();
     };
 
+    window.addEventListener("portfolio:singularity", trigger);
     window.addEventListener("pointerdown", onDown);
     return () => {
+      window.removeEventListener("portfolio:singularity", trigger);
       window.removeEventListener("pointerdown", onDown);
       cancelAnimationFrame(raf);
       timers.forEach((t) => {
@@ -272,10 +280,23 @@ export function Singularity() {
     };
   }, []);
 
-  if (phase === "idle") return null;
+  if (phase === "idle") return (
+    <button
+      type="button"
+      aria-label="Enter black hole"
+      title="Watch the universe collapse and reform"
+      onClick={() => window.dispatchEvent(new Event("portfolio:singularity"))}
+      className="sf-chip fixed bottom-5 left-5 z-40 min-h-11 gap-2 px-3 py-2.5 text-[0.65rem] tracking-[0.12em] text-white hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+    >
+      <span className="size-4 rounded-full border-2 border-orange shadow-[0_0_10px_#fca311]" aria-hidden />
+      <span>BLACK HOLE</span>
+    </button>
+  );
 
   return (
     <div className="pointer-events-auto fixed inset-0 z-[300] cursor-none" aria-live="polite">
+      {/* A CSS horizon keeps the experience visible without WebGL. */}
+      <div className="absolute left-1/2 top-1/2 size-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-orange bg-black shadow-[0_0_70px_20px_rgba(252,163,17,0.6)] transition-transform duration-[7000ms] motion-reduce:transition-none" style={{ left: horizon.x, top: horizon.y, transform: phase === "dark" ? "scale(25)" : "scale(1)" }} />
       {/* anamorphic letterbox closing in */}
       <div className="sg-bar absolute inset-x-0 top-0 bg-black" />
       <div className="sg-bar absolute inset-x-0 bottom-0 bg-black" />

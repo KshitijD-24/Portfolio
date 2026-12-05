@@ -9,11 +9,11 @@ export function CaseStudiesSection() {
       <div className="relative mx-auto max-w-7xl">
         <SectionHeading
           id="projects-title"
-          index="05"
-          eyebrow="Jupiter · Projects"
+          index="02"
+          eyebrow="Venus · Projects"
           title="Selected work, designed for clarity"
           description="Products across industries — web dashboards, mobile apps and enterprise tools, each shaped around the people who use them. Open a card for the full story."
-          planets={["jupiter"]}
+          planets={["venus"]}
         />
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (

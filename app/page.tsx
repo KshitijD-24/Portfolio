@@ -81,10 +81,10 @@ export default function Home() {
         <SolarSystemSection />
         {/* the eight planet chapters, Mercury → Neptune */}
         <AboutSection />
+        <CaseStudiesSection />
         <SkillsSection />
         <CareerSection />
         <InternshipsSection />
-        <CaseStudiesSection />
         <AchievementsSection />
         <ResumeSection />
         <ContactSection />

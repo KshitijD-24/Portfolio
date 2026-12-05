@@ -31,11 +31,11 @@ export function SkillsSection() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="skills-title"
-          index="02"
-          eyebrow="Venus · Skills"
+          index="03"
+          eyebrow="Earth · Skills"
           title="My technology universe"
           description="My craft, tools and domain, grouped into constellations. Hover or focus a star to see how I use it — no made-up percentages."
-          planets={["venus"]}
+          planets={["earth"]}
         />
 
         <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-mist/70" aria-label="Proficiency legend" data-reveal>

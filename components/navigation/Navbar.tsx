@@ -4,20 +4,9 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { profile } from "@/data/portfolio";
+import { navigationItems as items, sectionIds } from "@/lib/navigation";
 import { cn } from "@/lib/cn";
 
-const items = [
-  { label: "Home", href: "#home", match: ["home", "solar-system"] },
-  { label: "About", href: "#about", match: ["about"] },
-  { label: "Skills", href: "#skills", match: ["skills"] },
-  { label: "Career", href: "#career", match: ["career", "internships"] },
-  { label: "Projects", href: "#projects", match: ["projects"] },
-  { label: "Achievements", href: "#achievements", match: ["achievements"] },
-  { label: "Resume", href: "#resume", match: ["resume"] },
-  { label: "Contact", href: "#contact", match: ["contact"] },
-];
-
-const sectionIds = ["home", "solar-system", "about", "skills", "career", "internships", "projects", "achievements", "resume", "contact"];
 
 export function Navbar() {
   const active = useActiveSection(sectionIds);

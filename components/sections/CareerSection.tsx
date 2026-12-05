@@ -10,11 +10,11 @@ export function CareerSection() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           id="career-title"
-          index="03"
-          eyebrow="Earth · Career"
+          index="04"
+          eyebrow="Mars · Career"
           title="An orbital journey through my career"
           description="Each station marks a role — what I owned, the technology I used and what I contributed."
-          planets={["earth"]}
+          planets={["mars"]}
         />
         <Timeline items={experience} />
 
