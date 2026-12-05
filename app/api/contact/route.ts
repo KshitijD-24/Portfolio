@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { validateContact } from "@/lib/validation";
-import { sendContactEmail } from "@/lib/email";
+import { getBrowserDelivery, getContactProvider, sendContactEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 
@@ -47,6 +47,10 @@ export async function POST(req: Request) {
   }
 
   try {
+    // Validate and rate-limit here; FormSubmit receives the message from its supported browser AJAX flow.
+    if (getContactProvider() === "formsubmit") {
+      return NextResponse.json({ delivery: getBrowserDelivery(data) });
+    }
     const result = await sendContactEmail(data);
     if (!result.ok) return NextResponse.json({ error: result.error }, { status: result.status });
     return NextResponse.json({ ok: true });

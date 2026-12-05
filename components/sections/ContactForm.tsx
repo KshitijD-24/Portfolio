@@ -47,10 +47,25 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...result.data, company: honeypot }),
       });
-      const json = (await res.json().catch(() => ({}))) as { error?: string; errors?: ContactErrors };
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: ContactErrors; delivery?: { url: string; fields: Record<string, string> } };
       if (!res.ok) {
         if (json.errors) setErrors(json.errors);
         throw new Error(json.error || "Something went wrong. Please try again.");
+      }
+      if (json.delivery) {
+        const delivery = await fetch(json.delivery.url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          referrerPolicy: "origin",
+          body: JSON.stringify(json.delivery.fields),
+          signal: AbortSignal.timeout(20_000),
+        });
+        const receipt = await delivery.json().catch(() => null) as { success?: boolean | string; message?: string } | null;
+        if (!delivery.ok || (receipt?.success !== true && receipt?.success !== "true")) {
+          throw new Error(/activation/i.test(receipt?.message ?? "") ? "This contact form is awaiting email verification. Please email kshitijdorage26@gmail.com directly." : "Your message could not be delivered. Please try again or use the email link below.");
+        }
+      } else if (json.ok !== true) {
+        throw new Error("Your message could not be delivered. Please try again.");
       }
       setStatus({ type: "success" });
       setValues(empty);
