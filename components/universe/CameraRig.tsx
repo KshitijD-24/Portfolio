@@ -56,7 +56,8 @@ export function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
   }, []);
 
   useFrame(({ clock }, rawDelta) => {
-    if (!anchors.length) return;
+    // Keep the real black hole fixed under the DOM fragments while it swallows them.
+    if (sceneState.collapse > 0 || !anchors.length) return;
     const delta = Math.min(rawDelta, 0.1);
     const aspect = size.width / Math.max(1, size.height);
     const vh = size.height;
@@ -152,18 +153,6 @@ export function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
       const s = 1.6 * heroW + 0.3;
       desired.pos.x += pointer.current.x * s;
       desired.pos.y -= pointer.current.y * s * 0.6;
-    }
-
-    // easter egg: drawn towards the singularity with a faint tremor
-    const col = sceneState.collapse;
-    if (col > 0) {
-      const e = col * col * (3 - 2 * col);
-      desired.target.multiplyScalar(1 - e);
-      desired.pos.multiplyScalar(1 - 0.5 * e);
-      const amp = 0.35 * e * e;
-      const tt = clock.elapsedTime;
-      desired.pos.x += Math.sin(tt * 31.0) * amp;
-      desired.pos.y += Math.sin(tt * 23.0 + 1.3) * amp;
     }
 
     if (first.current || reducedMotion) {

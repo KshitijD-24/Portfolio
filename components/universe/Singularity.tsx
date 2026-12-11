@@ -97,6 +97,7 @@ function fall(el: HTMLElement, bx: number, by: number, horizon: number, maxR: nu
   let prevX = cx;
   let prevY = cy;
   let angle = 0;
+  let swallowed = false;
   for (let i = 0; i <= N; i++) {
     const t = i / N;
     const p = Math.pow(t, 1.65);
@@ -116,9 +117,10 @@ function fall(el: HTMLElement, bx: number, by: number, horizon: number, maxR: nu
     const shrink = Math.max(0.04, Math.pow(rr / r0, isWord ? 0.55 : 0.95));
     const sx = shrink * (1 + (isWord ? 2.6 : 1.1) * p); // tidal stretch along the orbit
     const sy = shrink * Math.max(0.12, 1 - 0.85 * p);
-    // gone once it reaches the horizon, or as it slips behind the shadow on the far side
-    const behind = y < by && Math.abs(x - bx) < horizon * 1.15 && t > 0.4 ? 0 : 1;
-    const opacity = (t < 0.78 ? 1 : Math.max(0, 1 - (t - 0.78) / 0.22)) * behind;
+    // Fade into the original shadow, then stay swallowed throughout the orbit.
+    const distance = Math.hypot(x - bx, y - by);
+    if (distance <= horizon * 0.8) swallowed = true;
+    const opacity = swallowed ? 0 : Math.min(1, Math.max(0, (distance - horizon * 0.8) / (horizon * 0.45)));
     const heat = Math.min(1, Math.max(0, (t - 0.25) / 0.6));
     const frame: Keyframe = {
       offset: t,
@@ -191,7 +193,6 @@ function shatter(el: HTMLElement, bx: number, by: number, horizon: number, maxR:
 export function Singularity() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [count, setCount] = useState(12);
-  const [horizon, setHorizon] = useState({ x: 0, y: 0 });
   const active = useRef(false);
 
   useEffect(() => {
@@ -205,15 +206,17 @@ export function Singularity() {
       active.current = true;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof Element.prototype.animate !== "function";
       const screen = sceneState.bhScreen;
-      const bh = screen.visible && screen.x >= 0 && screen.x <= innerWidth && screen.y >= 0 && screen.y <= innerHeight
+      const hasOriginalHole = screen.visible && screen.x >= 0 && screen.x <= innerWidth && screen.y >= 0 && screen.y <= innerHeight;
+      const bh = hasOriginalHole
         ? { ...screen }
         : { x: innerWidth / 2, y: innerHeight / 2, r: 48 };
-      setHorizon({ x: bh.x, y: bh.y });
       document.documentElement.style.overflow = "hidden";
       document.documentElement.setAttribute("data-singularity", "");
       setPhase("collapse");
 
-      if (!reduced) {
+      if (!reduced && hasOriginalHole) {
+        // Hold the original camera framing so every fragment shares its real sink.
+        sceneState.collapse = Number.EPSILON;
         // the black hole gains mass (drives the 3D scene)
         const t0 = performance.now();
         const tick = (now: number) => {
@@ -295,8 +298,6 @@ export function Singularity() {
 
   return (
     <div className="pointer-events-auto fixed inset-0 z-[300] cursor-none" aria-live="polite">
-      {/* A CSS horizon keeps the experience visible without WebGL. */}
-      <div className="absolute left-1/2 top-1/2 size-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-orange bg-black shadow-[0_0_70px_20px_rgba(252,163,17,0.6)] transition-transform duration-[7000ms] motion-reduce:transition-none" style={{ left: horizon.x, top: horizon.y, transform: phase === "dark" ? "scale(25)" : "scale(1)" }} />
       {/* anamorphic letterbox closing in */}
       <div className="sg-bar absolute inset-x-0 top-0 bg-black" />
       <div className="sg-bar absolute inset-x-0 bottom-0 bg-black" />
