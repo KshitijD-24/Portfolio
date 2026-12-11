@@ -28,9 +28,9 @@ export function CosmicSound() {
     } catch { /* Private browsers can disable storage. */ }
 
     let lastScrollInput = -Infinity;
+    let lastScrollSound = -Infinity;
     const target = (event: Event) => event.target instanceof Element ? event.target : null;
     const play = (kind: Parameters<CosmicAudio['interact']>[0]) => {
-      audio.wake();
       audio.interact(kind);
     };
     const click = (event: MouseEvent) => {
@@ -41,6 +41,8 @@ export function CosmicSound() {
     const scrollInput = (event: Event) => {
       if (!event.isTrusted || target(event)?.closest(editing)) return;
       lastScrollInput = performance.now();
+      if (lastScrollInput - lastScrollSound < 100) return;
+      lastScrollSound = lastScrollInput;
       play('scroll');
     };
     const key = (event: KeyboardEvent) => {
@@ -50,7 +52,11 @@ export function CosmicSound() {
     };
     const scroll = () => {
       // Ignore initial anchor positioning and scripted scrolling without user input.
-      if (performance.now() - lastScrollInput < 1500) play('scroll');
+      const now = performance.now();
+      if (now - lastScrollInput < 1500 && now - lastScrollSound >= 100) {
+        lastScrollSound = now;
+        play('scroll');
+      }
     };
     const hover = (event: PointerEvent) => {
       if (!event.isTrusted || event.pointerType === 'touch') return;
@@ -60,10 +66,11 @@ export function CosmicSound() {
       if (navigator.userActivation?.hasBeenActive) play('hover');
     };
     const visibility = () => { if (document.hidden) audio.silence(); };
-    const media = (event: Event) => {
-      const el = event.target;
-      if (el instanceof HTMLMediaElement && !el.muted && el.volume > 0) audio.silence();
+    const media = () => {
+      audio.setMediaPlaying(Array.from(document.querySelectorAll<HTMLMediaElement>('video, audio'))
+        .some((el) => !el.paused && !el.muted && el.volume > 0));
     };
+    media();
 
     window.addEventListener('click', click);
     window.addEventListener('wheel', scrollInput, { passive: true });
@@ -72,7 +79,7 @@ export function CosmicSound() {
     window.addEventListener('scroll', scroll, { passive: true, capture: true });
     window.addEventListener('pointerover', hover);
     document.addEventListener('visibilitychange', visibility);
-    document.addEventListener('play', media, true);
+    for (const event of ['play', 'pause', 'ended', 'volumechange']) document.addEventListener(event, media, true);
     return () => {
       window.removeEventListener('click', click);
       window.removeEventListener('wheel', scrollInput);
@@ -81,7 +88,7 @@ export function CosmicSound() {
       window.removeEventListener('scroll', scroll, true);
       window.removeEventListener('pointerover', hover);
       document.removeEventListener('visibilitychange', visibility);
-      document.removeEventListener('play', media, true);
+      for (const event of ['play', 'pause', 'ended', 'volumechange']) document.removeEventListener(event, media, true);
       audio.dispose();
       engine.current = null;
     };
