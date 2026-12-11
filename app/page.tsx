@@ -14,6 +14,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollEffects } from "@/components/animations/ScrollEffects";
 import { Singularity } from "@/components/universe/Singularity";
+import { CosmicSound } from "@/components/universe/CosmicSound";
 import { Meteors } from "@/components/universe/Meteors";
 import { profile, siteConfig, siteUrl } from "@/data/portfolio";
 import { skillCategories } from "@/data/skills";
@@ -68,6 +69,7 @@ export default function Home() {
         Skip to content
       </a>
       <Singularity />
+      <CosmicSound />
       <Navbar />
       <div className="top-fade" aria-hidden />
       <ScrollEffects />
