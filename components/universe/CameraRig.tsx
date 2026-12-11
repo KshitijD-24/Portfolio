@@ -56,6 +56,13 @@ export function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
   }, []);
 
   useFrame(({ clock }, rawDelta) => {
+    if (sceneState.singularityFocus) {
+      shotPose({ kind: "bh-medium" }, size.width / Math.max(1, size.height), orbitClock.t, desired);
+      camera.position.lerp(desired.pos, 1 - Math.exp(-Math.min(rawDelta, 0.1) * 3));
+      look.lerp(desired.target, 1 - Math.exp(-Math.min(rawDelta, 0.1) * 3));
+      camera.lookAt(look);
+      return;
+    }
     // Keep the real black hole fixed under the DOM fragments while it swallows them.
     if (sceneState.collapse > 0 || !anchors.length) return;
     const delta = Math.min(rawDelta, 0.1);

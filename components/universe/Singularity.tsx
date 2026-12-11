@@ -24,7 +24,7 @@ const RELOAD_MS = 12000;
 type Phase = "idle" | "collapse" | "dark";
 
 const BLOCKS =
-  "main .hud, main .sf-btn, main .sf-chip, main img, main svg, main video, footer nav, footer ul, header nav > a, header nav .sf-btn, header nav button, header nav li, button.fixed, aside.fixed";
+  "dialog[open], [role='dialog'], header nav, #mobile-menu:not([hidden]), footer > div, main .hud, main .sf-btn, main .sf-chip, main img, main svg, main video, footer nav, footer ul, header nav > a, header nav .sf-btn, header nav button, header nav li, button.fixed, aside.fixed";
 const TEXT = "footer p, footer a, main h1, main h2, main h3, main h4, main p, main li, main dt, main dd, main blockquote, main figcaption, main span, main a";
 const SMALL = "main [aria-hidden='true'], main hr";
 
@@ -69,7 +69,7 @@ function collectPieces() {
   // small decorative bits (dots, lines, rings) fall too
   document.querySelectorAll<HTMLElement>(SMALL).forEach((el) => {
     const r = el.getBoundingClientRect();
-    if (!inView(r) || r.width > 360 || r.height > 360) return;
+    if (!inView(r)) return;
     if (blocks.some((b) => b.contains(el) || el.contains(b))) return;
     blocks.push(el);
   });
@@ -150,12 +150,12 @@ const INHERITED = ["color", "fontFamily", "fontSize", "fontWeight", "lineHeight"
  * clipped clone of the box placed exactly over it, so the box appears to break
  * apart and every fragment falls into the black hole on its own path.
  */
-function shatter(el: HTMLElement, bx: number, by: number, horizon: number, maxR: number) {
+function shatter(el: HTMLElement, bx: number, by: number, horizon: number, maxR: number, fragmentBudget: number) {
   const r = el.getBoundingClientRect();
   const area = r.width * r.height;
-  const cols = Math.max(2, Math.min(8, Math.round(r.width / 70)));
-  const rows = Math.max(1, Math.min(6, Math.round(r.height / 70)));
-  const n = area < 2500 ? 1 : cols * rows;
+  const cols = Math.max(2, Math.min(4, Math.round(r.width / 100)));
+  const rows = Math.max(1, Math.min(3, Math.round(r.height / 100)));
+  const n = area < 2500 || cols * rows > fragmentBudget ? 1 : cols * rows;
   const c = n === 1 ? 1 : cols;
   const rw = n === 1 ? 1 : rows;
   const cs = getComputedStyle(el);
@@ -163,6 +163,8 @@ function shatter(el: HTMLElement, bx: number, by: number, horizon: number, maxR:
     for (let j = 0; j < rw; j++) {
       const clone = el.cloneNode(true) as HTMLElement;
       clone.removeAttribute("id");
+      clone.querySelectorAll("[id]").forEach((child) => { if (!(child instanceof SVGElement)) child.removeAttribute("id"); });
+      clone.inert = true;
       clone.setAttribute("aria-hidden", "true");
       for (const k of INHERITED) clone.style[k] = cs[k];
       Object.assign(clone.style, {
@@ -187,12 +189,14 @@ function shatter(el: HTMLElement, bx: number, by: number, horizon: number, maxR:
       fall(clone, bx, by, horizon, maxR, false, { x: tx, y: ty });
     }
   }
-  el.style.visibility = "hidden";
+  el.style.setProperty("visibility", "hidden", "important");
+  if (el instanceof HTMLDialogElement && el.open) el.close();
 }
 
 export function Singularity() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [count, setCount] = useState(12);
+  const [clickCount, setClickCount] = useState(0);
   const active = useRef(false);
 
   useEffect(() => {
@@ -204,78 +208,95 @@ export function Singularity() {
     const trigger = () => {
       if (active.current) return;
       active.current = true;
+      window.getSelection()?.removeAllRanges();
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof Element.prototype.animate !== "function";
-      const screen = sceneState.bhScreen;
-      const hasOriginalHole = screen.visible && screen.x >= 0 && screen.x <= innerWidth && screen.y >= 0 && screen.y <= innerHeight;
-      const bh = hasOriginalHole
-        ? { ...screen }
-        : { x: innerWidth / 2, y: innerHeight / 2, r: 48 };
       document.documentElement.style.overflow = "hidden";
       document.documentElement.setAttribute("data-singularity", "");
       setPhase("collapse");
 
-      if (!reduced && hasOriginalHole) {
-        // Hold the original camera framing so every fragment shares its real sink.
-        sceneState.collapse = Number.EPSILON;
-        // the black hole gains mass (drives the 3D scene)
-        const t0 = performance.now();
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - t0) / COLLAPSE_MS);
-          sceneState.collapse = p * p * (0.3 + 0.7 * p); // slow build, accelerating fall
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
+      const swallow = () => {
+        sceneState.singularityFocus = false;
+        const screen = sceneState.bhScreen;
+        const bh = screen.visible ? { ...screen } : { x: innerWidth / 2, y: innerHeight / 2, r: 48 };
+        if (!reduced) {
+          sceneState.collapse = Number.EPSILON;
+          const t0 = performance.now();
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - t0) / COLLAPSE_MS);
+            sceneState.collapse = p * p * (0.3 + 0.7 * p);
+            if (p < 1) raf = requestAnimationFrame(tick);
+          };
+          raf = requestAnimationFrame(tick);
 
-        // everything on screen is torn into pieces and drawn into the disk
-        const { blocks, words } = collectPieces();
-        const all = [...blocks.slice(0, innerWidth < 640 ? 4 : 12).map((el) => ({ el, word: false })), ...words.slice(0, innerWidth < 640 ? 50 : 120).map((el) => ({ el, word: true }))];
-        let maxR = 1;
-        for (const { el } of all) {
-          const r = el.getBoundingClientRect();
-          maxR = Math.max(maxR, Math.hypot(r.left + r.width / 2 - bh.x, r.top + r.height / 2 - bh.y));
+          const { blocks, words } = collectPieces();
+          // Cover every visible element. Reduce tiles per element instead of
+          // dropping buttons or text when the viewport contains lots of content.
+          const all = [...blocks.map((el) => ({ el, word: false })), ...words.map((el) => ({ el, word: true }))];
+          let maxR = 1;
+          for (const { el } of all) {
+            const r = el.getBoundingClientRect();
+            maxR = Math.max(maxR, Math.hypot(r.left + r.width / 2 - bh.x, r.top + r.height / 2 - bh.y));
+          }
+          const horizon = Math.max(bh.r * 0.45, 24);
+          const fragmentBudget = Math.max(1, Math.floor((innerWidth < 640 ? 60 : 120) / Math.max(1, blocks.length)));
+          for (const { el, word } of all) {
+            if (word) fall(el, bh.x, bh.y, horizon, maxR, true);
+            else shatter(el, bh.x, bh.y, horizon, maxR, fragmentBudget);
+          }
+          document.querySelectorAll<HTMLElement>("main, footer, header.fixed").forEach((el) =>
+            el.animate([{ opacity: 1 }, { opacity: 1, offset: 0.94 }, { opacity: 0 }], { duration: DARK_AT, easing: "ease-in", fill: "forwards" }),
+          );
         }
-        const horizon = Math.max(bh.r * 0.45, 24);
-        for (const { el, word } of all) {
-          if (word) fall(el, bh.x, bh.y, horizon, maxR, true);
-          else shatter(el, bh.x, bh.y, horizon, maxR);
-        }
-        // anything left over (lines, glows) simply fades into the dark
-        document.querySelectorAll<HTMLElement>("main, footer, header.fixed").forEach((el) =>
-          el.animate([{ opacity: 1 }, { opacity: 1, offset: 0.84 }, { opacity: 0 }], { duration: 7000, easing: "ease-in", fill: "forwards" }),
-        );
-        timers.push(window.setTimeout(() => setPhase("dark"), DARK_AT));
+        timers.push(window.setTimeout(() => setPhase("dark"), reduced ? 300 : DARK_AT));
+        const start = performance.now();
+        timers.push(window.setInterval(() => {
+          setCount(Math.max(1, Math.ceil((RELOAD_MS - (performance.now() - start)) / 1000)));
+        }, 250));
+        timers.push(window.setTimeout(() => window.location.reload(), RELOAD_MS));
+      };
+
+      const hole = sceneState.bhScreen;
+      if (reduced || (hole.visible && hole.x >= 0 && hole.x <= innerWidth && hole.y >= 0 && hole.y <= innerHeight)) {
+        swallow();
       } else {
-        timers.push(window.setTimeout(() => setPhase("dark"), 300));
+        // Bring the original 3D black hole into view without scrolling the page.
+        sceneState.singularityFocus = true;
+        const started = performance.now();
+        const waitForHole = (now: number) => {
+          const elapsed = now - started;
+          if ((elapsed > 1600 && sceneState.bhScreen.visible) || elapsed > 4500) swallow();
+          else raf = requestAnimationFrame(waitForHole);
+        };
+        raf = requestAnimationFrame(waitForHole);
       }
+    };
 
-      const start = performance.now();
-      const countdown = window.setInterval(() => {
-        setCount(Math.max(1, Math.ceil((RELOAD_MS - (performance.now() - start)) / 1000)));
-      }, 250);
-      timers.push(countdown);
-      timers.push(window.setTimeout(() => window.location.reload(), RELOAD_MS));
+    const recordClick = () => {
+      if (active.current) return;
+      const now = performance.now();
+      clicks = now - last < CLICK_WINDOW ? clicks + 1 : 1;
+      last = now;
+      setClickCount(clicks);
+      sceneState.bhPulse = Math.min(1.6, 0.5 + clicks * 0.2);
+      if (clicks >= CLICKS_NEEDED) trigger();
     };
 
     const onDown = (e: PointerEvent) => {
       if (active.current || e.button !== 0) return;
       const target = e.target as Element | null;
-      if (target?.closest("a, button, input, textarea, select, label, summary, [role='dialog'], .hud, .sf-chip")) return;
-      const bh = sceneState.bhScreen;
-      if (!bh.visible || Math.hypot(e.clientX - bh.x, e.clientY - bh.y) > Math.max(44, bh.r)) return;
-      e.preventDefault(); // no accidental text selection on rapid clicks
-      const now = performance.now();
-      clicks = now - last < CLICK_WINDOW ? clicks + 1 : 1;
-      last = now;
-      sceneState.bhPulse = Math.min(1.6, 0.5 + clicks * 0.2); // it stirs a little more each time
-      if (clicks >= CLICKS_NEEDED) trigger();
+      if (target?.closest("a, button, input, textarea, select, label, summary")) return;
+      // Count background/black-hole clicks in any section, including open panels.
+      // Form fields and normal action buttons retain their own interactions.
+      recordClick();
     };
 
-    window.addEventListener("portfolio:singularity", trigger);
-    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("portfolio:singularity", recordClick);
+    window.addEventListener("pointerdown", onDown, true);
     return () => {
-      window.removeEventListener("portfolio:singularity", trigger);
-      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("portfolio:singularity", recordClick);
+      window.removeEventListener("pointerdown", onDown, true);
       cancelAnimationFrame(raf);
+      sceneState.singularityFocus = false;
       timers.forEach((t) => {
         window.clearTimeout(t);
         window.clearInterval(t);
@@ -286,13 +307,13 @@ export function Singularity() {
   if (phase === "idle") return (
     <button
       type="button"
-      aria-label="Enter black hole"
-      title="Watch the universe collapse and reform"
+      aria-label="Enter black hole — click five times"
+      title="Click five times to pull everything into the black hole"
       onClick={() => window.dispatchEvent(new Event("portfolio:singularity"))}
       className="sf-chip fixed bottom-5 left-5 z-40 min-h-11 gap-2 px-3 py-2.5 text-[0.65rem] tracking-[0.12em] text-white hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
     >
       <span className="size-4 rounded-full border-2 border-orange shadow-[0_0_10px_#fca311]" aria-hidden />
-      <span>BLACK HOLE</span>
+      <span>BLACK HOLE {clickCount > 0 ? `· ${clickCount}/5` : ""}</span>
     </button>
   );
 

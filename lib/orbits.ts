@@ -29,6 +29,8 @@ export const sceneState = {
   focusWeight: 0,
   /** easter egg: 0 → 1 while the black hole swallows the universe */
   collapse: 0,
+  /** Bring the original hole into view before a collapse from another chapter. */
+  singularityFocus: false,
   /** frames the black hole has rendered (the loader waits for it) */
   bhFrames: 0,
   /** brief brightening each time the black hole is clicked */
