@@ -92,9 +92,9 @@ export function CosmicSound() {
     <button
       type="button"
       data-sound-toggle
-      aria-label={muted || !ready ? 'Enable cosmic sounds at 60% volume' : 'Mute cosmic sounds'}
+      aria-label={muted || !ready ? 'Enable cosmic sounds at 100% volume' : 'Mute cosmic sounds'}
       aria-pressed={!muted && ready}
-      title={muted || !ready ? 'Enable cosmic sounds · 60%' : 'Cosmic sounds · 60% · plays on interaction'}
+      title={muted || !ready ? 'Enable cosmic sounds · 100%' : 'Cosmic sounds · 100% · plays on interaction'}
       onClick={() => {
         if (!muted && !ready) {
           engine.current?.interact('click');
@@ -109,7 +109,7 @@ export function CosmicSound() {
       className="sf-chip fixed bottom-20 left-5 z-40 min-h-11 gap-2 px-3 py-2.5 text-[0.65rem] tracking-[0.12em] text-white hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
     >
       {muted ? <VolumeX className="size-4 text-orange" aria-hidden /> : <Volume2 className="size-4 text-orange" aria-hidden />}
-      <span>{muted ? 'SOUND OFF' : ready ? 'SOUND 60%' : 'SOUND READY'}</span>
+      <span>{muted ? 'SOUND OFF' : ready ? 'SOUND 100%' : 'SOUND READY'}</span>
     </button>
   );
 }

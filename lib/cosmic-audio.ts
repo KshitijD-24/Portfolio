@@ -3,7 +3,11 @@ export class CosmicAudio {
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
   private ambience: GainNode | null = null;
-  private noise: AudioBuffer | null = null;
+  private organ: OscillatorNode[] = [];
+  private space: AudioNode | null = null;
+  private chord = 0;
+  private note = 0;
+  private lastChord = -Infinity;
   private voices = 0;
   private lastScroll = -Infinity;
   private lastHover = -Infinity;
@@ -24,7 +28,7 @@ export class CosmicAudio {
     const context = new Audio();
     this.context = context;
     const master = context.createGain();
-    master.gain.value = 0.6; // Requested master volume: 60%.
+    master.gain.value = 1; // Requested master volume: 100%.
     const limiter = context.createDynamicsCompressor();
     limiter.threshold.value = -16;
     limiter.ratio.value = 8;
@@ -33,21 +37,44 @@ export class CosmicAudio {
 
     const bed = context.createGain();
     bed.gain.value = 0;
-    bed.connect(master);
+    // Warm organ registration with a restrained upper register, rather than noise.
+    const filter = context.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 1400;
+    filter.Q.value = 0.35;
+    filter.connect(master);
+    this.space = filter;
+    bed.connect(filter);
     this.ambience = bed;
-    // Spacecraft engine and a slow cosmic harmonic; silent outside interaction.
-    for (const [frequency, level] of [[55, 0.12], [82.41, 0.055], [164.81, 0.025]]) {
+
+    // Soft, dark echoes create distance without downloading a soundtrack.
+    const delay = context.createDelay(2);
+    delay.delayTime.value = 0.6;
+    const feedback = context.createGain();
+    feedback.gain.value = 0.24;
+    const dark = context.createBiquadFilter();
+    dark.type = 'lowpass';
+    dark.frequency.value = 900;
+    const wet = context.createGain();
+    wet.gain.value = 0.3;
+    filter.connect(delay);
+    delay.connect(dark).connect(feedback).connect(delay);
+    delay.connect(wet).connect(master);
+
+    const wave = context.createPeriodicWave(
+      new Float32Array([0, 0, 0, 0, 0]),
+      new Float32Array([0, 1, 0.24, 0.075, 0.02]),
+    );
+    for (const frequency of [110, 164.81, 220, 261.63, 329.63, 493.88]) {
       const oscillator = context.createOscillator();
       const gain = context.createGain();
+      oscillator.setPeriodicWave(wave);
       oscillator.frequency.value = frequency;
-      gain.gain.value = level;
+      gain.gain.value = 0.055;
       oscillator.connect(gain).connect(bed);
       oscillator.start();
+      this.organ.push(oscillator);
     }
-    const noise = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
-    const samples = noise.getChannelData(0);
-    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-    this.noise = noise;
     return true;
   }
 
@@ -85,50 +112,49 @@ export class CosmicAudio {
       bed.cancelScheduledValues(now);
       bed.setValueAtTime(value, now);
     }
-    bed.linearRampToValueAtTime(0.45, now + 0.12);
-    bed.setTargetAtTime(0, now + 0.65, 0.3);
+    // Wheel events sustain one musical phrase instead of retriggering a whoosh.
+    bed.linearRampToValueAtTime(0.55, now + 0.65);
+    bed.setTargetAtTime(0, now + 1, 0.85);
+    if (now - this.lastChord >= 4.8) {
+      const chords = [
+        [110, 164.81, 220, 261.63, 329.63, 493.88], // A minor add9
+        [87.31, 130.81, 174.61, 220, 261.63, 329.63], // F major7
+        [130.81, 196, 261.63, 293.66, 329.63, 392], // C add9
+        [98, 146.83, 196, 220, 293.66, 392], // G sus2
+      ];
+      const notes = chords[this.chord % chords.length];
+      this.organ.forEach((oscillator, index) =>
+        oscillator.frequency.setTargetAtTime(notes[index], now, 0.9),
+      );
+      this.chord++;
+      this.lastChord = now;
+    }
 
     if (kind === 'scroll') {
-      if (now - this.lastScroll < 0.22) return;
+      if (now - this.lastScroll < 1.8) return;
       this.lastScroll = now;
-      this.whoosh(0.5, 0.075);
-      if (Math.random() < 0.3) this.tone(1100 + Math.random() * 1400, 0.12, 0.018);
+      // Sparse, original pentatonic notes: gentle nostalgia, no random shrill pings.
+      const notes = [329.63, 392, 440, 523.25, 392, 329.63];
+      this.tone(notes[this.note++ % notes.length], 2.4, 0.035);
     } else if (kind === 'hover') {
-      if (now - this.lastHover < 0.3) return;
+      if (now - this.lastHover < 0.8) return;
       this.lastHover = now;
-      this.tone(660, 0.12, 0.035);
+      this.tone(329.63, 0.9, 0.014);
     } else if (kind === 'travel') {
-      this.whoosh(0.85, 0.12);
-      this.tone(220, 0.45, 0.06, 660);
+      this.tone(220, 2.4, 0.035);
+      this.tone(329.63, 2.8, 0.025);
     } else {
-      this.tone(880, 0.18, 0.065, 1320);
-      this.tone(1320, 0.26, 0.025);
+      this.tone(440, 1.5, 0.025);
     }
   }
 
-  private tone(frequency: number, duration: number, level: number, end = frequency) {
+  private tone(frequency: number, duration: number, level: number) {
     if (!this.context || !this.master || this.voices >= 12) return;
     const context = this.context;
     const source = context.createOscillator();
     source.type = 'sine';
     source.frequency.setValueAtTime(frequency, context.currentTime);
-    source.frequency.exponentialRampToValueAtTime(end, context.currentTime + duration);
     this.envelope(source, duration, level);
-  }
-
-  private whoosh(duration: number, level: number) {
-    if (!this.context || !this.master || !this.noise || this.voices >= 12) return;
-    const context = this.context;
-    const source = context.createBufferSource();
-    source.buffer = this.noise;
-    const filter = context.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.Q.value = 0.7;
-    filter.frequency.setValueAtTime(220, context.currentTime);
-    filter.frequency.exponentialRampToValueAtTime(1800, context.currentTime + duration * 0.4);
-    filter.frequency.exponentialRampToValueAtTime(100, context.currentTime + duration);
-    source.connect(filter);
-    this.envelope(source, duration, level, filter);
   }
 
   private envelope(source: AudioScheduledSourceNode, duration: number, level: number, output: AudioNode = source) {
@@ -136,9 +162,9 @@ export class CosmicAudio {
     const gain = context.createGain();
     const now = context.currentTime;
     gain.gain.setValueAtTime(0, now);
-    gain.gain.linearRampToValueAtTime(level, now + 0.025);
+    gain.gain.linearRampToValueAtTime(level, now + 0.14);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    output.connect(gain).connect(this.master!);
+    output.connect(gain).connect(this.space!);
     this.voices++;
     source.onended = () => {
       source.disconnect();
@@ -160,11 +186,11 @@ export class CosmicAudio {
   setMuted(muted: boolean) {
     this.muted = muted;
     if (muted) this.silence();
-    else if (this.context && this.master) this.master.gain.value = 0.6;
+    else if (this.context && this.master) this.master.gain.value = 1;
   }
 
   wake() {
-    if (this.master && !this.muted) this.master.gain.value = 0.6;
+    if (this.master && !this.muted) this.master.gain.value = 1;
   }
 
   dispose() {
